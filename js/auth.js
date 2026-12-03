@@ -1,0 +1,93 @@
+/* Setup, login by name + PIN (salted SHA-256, throttled), auto-lock. */
+(function () {
+  const QS = window.QS;
+  const IDLE_MS = 10 * 60 * 1000;
+  let picked = null, failed = 0, lockedUntil = 0, idleT = null;
+
+  async function sha(text) {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    }
+    return 'h' + QS.hash(text); // fallback for non-secure contexts
+  }
+  QS.makeUser = async (name, role, shift, pin) => {
+    const salt = QS.uid();
+    return { id: QS.uid(), name, role, shift: shift || 'day', salt, pin: await sha(salt + pin), active: true };
+  };
+  QS.setPin = async (user, pin) => { user.salt = QS.uid(); user.pin = await sha(user.salt + pin); };
+
+  QS.authHtml = function () {
+    const S = QS.state;
+    if (!S.setup) {
+      return `<div class="login"><span class="eyebrow">/ Stock · Food safety · Staff</span><h1>${QS.esc(QS.APP_NAME)}</h1>
+        <p class="muted">Stock, food safety, staff and paperwork for the shop. Works without internet.</p>
+        <div class="card"><h2>Set up your shop</h2>
+          <form data-form="setup">
+            <label>Shop name</label><input name="shop" required autocomplete="off" value="${QS.esc(QS.APP_NAME)}">
+            <label>Manager name</label><input name="name" required autocomplete="off">
+            <label>Manager PIN (4 to 8 digits)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
+            <label>Repeat PIN</label><input name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
+            <p class="muted">Add your staff and products afterwards in Office. Staff get their own PIN.</p>
+            <button class="btn" type="submit">Create my shop</button>
+          </form></div>
+        <div class="card"><h2>Just looking?</h2><p class="muted">Load a demo shop with staff, products, batches and checks so you can click around. Manager PIN 1234, staff PIN 1111.</p>
+          <button class="btn sec" data-act="demo">Try the demo shop</button></div></div>`;
+    }
+    const users = S.users.filter(u => u.active !== false);
+    const left = Math.ceil((lockedUntil - Date.now()) / 1000);
+    return `<div class="login"><span class="eyebrow">/ Stock · Food safety · Staff</span><h1>${QS.esc(QS.APP_NAME)}</h1>
+      <p class="muted">Who is working? Tap your name.</p>
+      <div class="who">${users.map(u => `<button data-act="pickUser" data-id="${u.id}" class="${picked === u.id ? 'on' : ''}"><b>${QS.esc(u.name)}</b><br><span class="muted">${QS.roleLabel(u.role)}</span></button>`).join('')}</div>
+      ${QS.installHtml ? QS.installHtml() : ''}
+      ${picked ? `<form data-form="login"><label>PIN for ${QS.esc(QS.userName(picked))}</label>
+        <input name="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" required autofocus>
+        ${left > 0 ? `<div class="banner red">Too many tries. Wait ${left} seconds.</div>` : ''}
+        <button class="btn" type="submit" ${left > 0 ? 'disabled' : ''}>Log in</button></form>` : ''}
+      </div>`;
+  };
+
+  QS.acts.pickUser = el => { picked = el.dataset.id; QS.render(); setTimeout(() => { const i = document.querySelector('input[name=pin]'); if (i) i.focus(); }, 30); };
+  QS.acts.demo = async () => { await QS.seedDemo(); picked = null; QS.render(); QS.toast('Demo shop loaded'); };
+
+  QS.forms.setup = async (f, d) => {
+    if (d.pin !== d.pin2) return QS.toast('The two PINs do not match');
+    const S = QS.state;
+    QS.seedDefaults(S);
+    S.settings.shopName = d.shop.trim();
+    S.users.push(await QS.makeUser(d.name.trim(), 'manager', 'day', d.pin));
+    QS.saveNow();
+    QS.session.set({ id: S.users[0].id });
+    QS.user = S.users[0];
+    QS.afterLogin();
+  };
+
+  QS.forms.login = async (f, d) => {
+    if (Date.now() < lockedUntil) return QS.render();
+    const u = QS.byId(QS.state.users, picked);
+    if (u && (await sha(u.salt + d.pin)) === u.pin) {
+      failed = 0;
+      QS.session.set({ id: u.id });
+      QS.user = u; picked = null;
+      QS.afterLogin();
+    } else {
+      failed++;
+      if (failed >= 5) { lockedUntil = Date.now() + 60000; failed = 0; setTimeout(() => { if (!QS.user) QS.render(); }, 61000); }
+      QS.toast('Wrong PIN');
+      QS.render();
+    }
+  };
+
+  QS.afterLogin = () => { QS.stack = []; QS.nav = { tab: 'today', page: 'home', params: {} }; resetIdle(); QS.render(); };
+  QS.logout = () => { QS.session.set(null); QS.user = null; picked = null; clearTimeout(idleT); QS.closeSheet(); QS.render(); };
+  QS.acts.logout = () => QS.logout();
+
+  function resetIdle() { clearTimeout(idleT); if (QS.user) idleT = setTimeout(QS.logout, IDLE_MS); }
+  ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, resetIdle, { passive: true }));
+
+  QS.restoreSession = () => {
+    const s = QS.session.get();
+    QS.user = s ? QS.byId(QS.state.users, s.id) || null : null;
+    if (QS.user && QS.user.active === false) QS.user = null;
+  };
+})();
