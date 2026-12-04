@@ -102,6 +102,36 @@ html[data-bg=reisiger] .sheet{background:#0d0c0a}
 html[data-bg=reisiger] .sheet-wrap{background:rgba(0,0,0,.75)}
 html[data-bg=reisiger] .btrack{border-color:#3a3631}
 @media(max-width:700px){html[data-bg=reisiger] .topbar{background:rgba(13,12,10,.85)}html[data-bg=reisiger] .tabbar{background:rgba(13,12,10,.92)}html[data-bg=reisiger] .card{border-radius:20px}}
+
+/* reisiger.io build: numbered section markers with hairline, gold-full-stop headings, glow-corner cards, pill buttons and tags */
+html[data-bg=reisiger] .page,html[data-bg=reisiger] .stage-c{counter-reset:sec}
+html[data-bg=reisiger] .card>h2,html[data-bg=reisiger] .card>.row>h2,html[data-bg=reisiger] .page>h2{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+html[data-bg=reisiger] .card>h2::before,html[data-bg=reisiger] .page>h2::before{counter-increment:sec;content:"/0" counter(sec);color:#c9a66e;letter-spacing:.1em}
+html[data-bg=reisiger] .card>h2::after,html[data-bg=reisiger] .page>h2::after{content:"";flex:1;height:1px;background:#272421}
+html[data-bg=reisiger] .card,html[data-bg=reisiger] .tile{background:radial-gradient(circle at 100% 0,rgba(201,168,108,.13),transparent 42%),#141210;padding:20px;transition:border-color .2s,transform .2s}
+html[data-bg=reisiger] .tile{border-radius:1rem}
+html[data-bg=reisiger] .tile:hover{transform:translateY(-2px)}
+html[data-bg=reisiger] .tile.red{background:radial-gradient(circle at 100% 0,rgba(255,107,97,.18),transparent 45%),#141210;border-color:rgba(255,107,97,.45)!important}
+html[data-bg=reisiger] .tile.orange{background:radial-gradient(circle at 100% 0,rgba(245,177,74,.16),transparent 45%),#141210;border-color:rgba(245,177,74,.4)!important}
+html[data-bg=reisiger] .tile.green{background:radial-gradient(circle at 100% 0,rgba(95,212,156,.14),transparent 45%),#141210;border-color:rgba(95,212,156,.4)!important}
+html[data-bg=reisiger] .hero{padding:38px 36px 34px;border-radius:1.25rem}
+html[data-bg=reisiger] .hero h1{font-size:clamp(34px,5.2vw,64px);line-height:1.04}
+html[data-bg=reisiger] .hero h1::after{content:".";color:#c9a66e}
+html[data-bg=reisiger] .hero .lede,html[data-bg=reisiger] .hero small{display:flex;align-items:center;gap:12px;margin-top:14px;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.16em}
+html[data-bg=reisiger] .hero .lede::before{content:"";width:34px;height:1px;background:#c9a66e}
+html[data-bg=reisiger] .btn,html[data-bg=reisiger] .backd,html[data-bg=reisiger] .topbar button,html[data-bg=reisiger] .brandbar button,html[data-bg=reisiger] .seg button,html[data-bg=reisiger] .btn.sec{border-radius:999px!important}
+html[data-bg=reisiger] .btn{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;padding-left:22px;padding-right:22px}
+html[data-bg=reisiger] .chip{border-radius:999px;border:1px solid currentColor;background:transparent!important;font:600 .66rem var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:3px 10px}
+html[data-bg=reisiger] .bname{font-size:1.02rem}
+html[data-bg=reisiger] .brandbar{padding-left:clamp(18px,4vw,64px);padding-right:clamp(18px,4vw,64px)}
+html[data-bg=reisiger] .brandbar .who{font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+html[data-bg=reisiger] .side{border-radius:1rem;background:#141210}
+html[data-bg=reisiger] .side a{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;border-radius:999px}
+html[data-bg=reisiger] .side a i{color:#c9a66e}
+html[data-bg=reisiger] .side a[aria-current=page] i{color:#11100d}
+html[data-bg=reisiger] .item{border-color:#272421}
+html[data-bg=reisiger] .backd{background:transparent;color:#c9a66e;border:1px solid #272421!important;font:600 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+html[data-bg=reisiger] .tabbar button{font-family:var(--mono)}
 html[data-bg] body{background:transparent}
 /* picker */
 .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
