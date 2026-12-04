@@ -19,7 +19,7 @@
     const me = QS.user, mgr = QS.isMgr();
     const days = [...Array(7)].map((_, i) => QS.addDays(QS.dk(), i));
     const mine = S().leave.filter(l => l.userId === me.id).sort((a, b) => b.ts - a.ts).slice(0, 6);
-    let html = `<div class="page">${QS.installHtml()}<div class="card"><h2>My shifts this week</h2>${days.map(d => `<div class="item"><div class="grow">${QS.dfmt(d)}${d === QS.dk() ? ' (today)' : ''}</div><b>${shiftText(QS.shiftFor(me.id, d))}</b></div>`).join('')}</div>
+    let html = `<div class="page">${QS.installHtml()}${QS.lookHtml ? QS.lookHtml() : ''}<div class="card"><h2>My shifts this week</h2>${days.map(d => `<div class="item"><div class="grow">${QS.dfmt(d)}${d === QS.dk() ? ' (today)' : ''}</div><b>${shiftText(QS.shiftFor(me.id, d))}</b></div>`).join('')}</div>
       <div class="btns"><button class="btn" data-act="leaveNew">Ask for leave</button><button class="btn warn" data-act="callIn">I can't make my shift</button></div>
       <div class="btns"><button class="btn sec" data-act="swapNew">Ask to swap a shift</button><button class="btn sec" data-act="maintNew">Report broken equipment</button></div>
       <div class="btns"><button class="btn sec" data-act="goGuide">Start here: how this app works</button></div>

@@ -1,0 +1,43 @@
+/* Background looks (picked on the Me tab, saved on this device). html[data-bg] is set before first paint. */
+html[data-bg]{--shadow:0 1px 2px rgba(10,19,34,.06)}
+html[data-bg] .topbar,html[data-bg] .brandbar{background:color-mix(in srgb,var(--bg) 96%,transparent)}
+html[data-bg] .tabbar{background:var(--bg)}
+html[data-bg] .card,html[data-bg] .hero,html[data-bg] .tile{box-shadow:var(--shadow)}
+@media(max-width:700px){html[data-bg] .topbar{background:transparent}html[data-bg] .tabbar{background:var(--card)}}
+
+/* 1 ivory + contour lines */
+html[data-bg=ivory]{--bg:#faf8f3;--card:#fff;--card2:#f1ede3;--line:#e3dccb}
+html[data-bg=ivory]{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cpath d='M0 30 Q100 16 200 30 T400 30' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 70 Q100 88 200 70 T400 70' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 110 Q100 88 200 110 T400 110' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 150 Q100 164 200 150 T400 150' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 190 Q100 172 200 190 T400 190' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 230 Q100 252 200 230 T400 230' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 270 Q100 256 200 270 T400 270' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3C/svg%3E");background-attachment:fixed}
+@media(max-width:700px){html[data-bg=ivory]{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cpath d='M0 30 Q100 16 200 30 T400 30' fill='none' stroke='%238a6727' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M0 70 Q100 88 200 70 T400 70' fill='none' stroke='%238a6727' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M0 110 Q100 88 200 110 T400 110' fill='none' stroke='%238a6727' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M0 150 Q100 164 200 150 T400 150' fill='none' stroke='%238a6727' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M0 190 Q100 172 200 190 T400 190' fill='none' stroke='%238a6727' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M0 230 Q100 252 200 230 T400 230' fill='none' stroke='%238a6727' stroke-opacity='0.14' stroke-width='1.2'/%3E%3Cpath d='M0 270 Q100 256 200 270 T400 270' fill='none' stroke='%238a6727' stroke-opacity='0.14' stroke-width='1.2'/%3E%3C/svg%3E");background-attachment:fixed}}
+
+/* 2 ivory to warm grey gradient */
+html[data-bg=gradient]{--bg:#faf8f3;--card:#fff;--card2:#f1ede3;--line:#e3dccb}
+html[data-bg=gradient]{background:linear-gradient(#faf8f3,#e6e2d9) fixed}
+
+/* 3 navy header band over white */
+html[data-bg=band]{--bg:#fff;--card:#f3f5f9}
+html[data-bg=band]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cpath d='M0 30 Q100 16 200 30 T400 30' fill='none' stroke='%238a6727' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Cpath d='M0 70 Q100 88 200 70 T400 70' fill='none' stroke='%238a6727' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Cpath d='M0 110 Q100 88 200 110 T400 110' fill='none' stroke='%238a6727' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Cpath d='M0 150 Q100 164 200 150 T400 150' fill='none' stroke='%238a6727' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Cpath d='M0 190 Q100 172 200 190 T400 190' fill='none' stroke='%238a6727' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Cpath d='M0 230 Q100 252 200 230 T400 230' fill='none' stroke='%238a6727' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Cpath d='M0 270 Q100 256 200 270 T400 270' fill='none' stroke='%238a6727' stroke-opacity='0.28' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 repeat-x,linear-gradient(#0f1d36,#16294a) 0 0/100% 60px no-repeat,#fff}
+html[data-bg=band] .topbar,html[data-bg=band] .brandbar{background:#0f1d36;color:#fff;backdrop-filter:none}
+html[data-bg=band] .topbar h1,html[data-bg=band] .bname,html[data-bg=band] .brandbar .who{color:#fff}
+html[data-bg=band] .brandbar button,html[data-bg=band] .topbar button{color:#e3c88f!important}
+html[data-bg=band] .brandbar button{background:rgba(255,255,255,.1)}
+@media(max-width:700px){html[data-bg=band] .topbar{background:#0f1d36}}
+
+/* 4 fairway tint with mower stripes */
+html[data-bg=fairway]{--bg:#f3f6f1;--card:#e9efe5;--card2:#dde6d8;--line:#cfdacb;--green:#14724f}
+html[data-bg=fairway]{background:repeating-linear-gradient(90deg,transparent 0 56px,rgba(50,110,60,.035) 56px 112px) fixed,var(--bg)}
+
+/* 5 dark navy */
+html[data-bg=dark]{color-scheme:dark;--bg:#0a1322;--card:#111d33;--card2:#16253f;--line:#233553;--ink:#f3efe6;--muted:#9aa7bd;--gold:#c9a66e;--blue:#8fb0f0;--blue-soft:#8fb0f0;--green:#4cc38a;--green-bg:rgba(76,195,138,.14);--orange:#f0a73a;--orange-bg:rgba(240,167,58,.14);--red:#e5534b;--red-bg:rgba(229,83,75,.16);--grey-bg:rgba(154,167,189,.12);--shadow:none}
+html[data-bg=dark]{background:radial-gradient(900px 500px at 80% -10%,rgba(201,166,110,.10),transparent) fixed,var(--bg)}
+html[data-bg=dark] .banner.red{color:#ff9d96}html[data-bg=dark] .banner.orange{color:#f5c26d}html[data-bg=dark] .banner.green{color:#7fdcae}
+html[data-bg=dark] .btn.ok{color:#07130d}
+html[data-bg=dark] .toast{background:#16253f;color:#f3efe6}
+html[data-bg=dark] .sheet-wrap{background:rgba(3,8,16,.72)}
+
+html[data-bg] body{background:transparent}
+/* picker */
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.looks button{border:2px solid transparent;border-radius:14px;background:var(--card2);padding:8px;text-align:center;cursor:pointer;font:600 .72rem var(--mono);color:var(--ink)}
+.looks button.on{border-color:var(--gold-fill,#c9a66e)}
+.looks i{display:block;height:46px;border-radius:9px;margin-bottom:6px;border:1px solid rgba(0,0,0,.12)}
