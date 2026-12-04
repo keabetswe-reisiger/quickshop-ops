@@ -17,6 +17,8 @@
   };
   QS.setPin = async (user, pin) => { user.salt = QS.uid(); user.pin = await sha(user.salt + pin); };
 
+  QS.phoneQrHtml = () => `<div class="phoneqr"><div class="qrbox"><img src="icons/qr.svg" alt="QR code to open the app on a phone" width="150" height="150"></div><div><h2>Put this on your phone</h2><p class="muted">Scan with your phone camera, then choose Add to Home Screen (iPhone: use Safari) or Install app (Android).</p><p class="muted" style="word-break:break-all">keabetswe-reisiger.github.io/quickshop-ops</p></div></div>`;
+
   QS.authHtml = function () {
     const S = QS.state;
     if (!S.setup) {
@@ -32,7 +34,7 @@
             <button class="btn" type="submit">Create my shop</button>
           </form></div>
         <div class="card"><h2>Just looking?</h2><p class="muted">Load a demo shop with staff, products, batches and checks so you can click around. Manager PIN 1234, staff PIN 1111.</p>
-          <button class="btn sec" data-act="demo">Try the demo shop</button></div></div>`;
+          <button class="btn sec" data-act="demo">Try the demo shop</button></div>${QS.phoneQrHtml()}</div>`;
     }
     const users = S.users.filter(u => u.active !== false);
     const left = Math.ceil((lockedUntil - Date.now()) / 1000);
@@ -44,7 +46,7 @@
         <input name="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" required autofocus>
         ${left > 0 ? `<div class="banner red">Too many tries. Wait ${left} seconds.</div>` : ''}
         <button class="btn" type="submit" ${left > 0 ? 'disabled' : ''}>Log in</button></form>` : ''}
-      </div>`;
+      ${QS.phoneQrHtml()}</div>`;
   };
 
   QS.acts.pickUser = el => { picked = el.dataset.id; QS.render(); setTimeout(() => { const i = document.querySelector('input[name=pin]'); if (i) i.focus(); }, 30); };

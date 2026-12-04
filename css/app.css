@@ -261,3 +261,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 input,select,textarea{color:var(--ink)}
 .tabbar button.on{color:var(--gold)}
 .tabbar button .dot{border-color:var(--card)}
+
+/* phone QR on the login screen: shown on larger screens only (a phone does not need to scan itself) */
+.phoneqr{display:flex;gap:18px;align-items:center;margin:28px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.phoneqr .qrbox{background:#fff;padding:8px;border-radius:6px;line-height:0;flex:0 0 auto}
+.phoneqr h2{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin:0 0 6px}
+.phoneqr p{margin:4px 0;font-size:.85rem}
+@media(max-width:700px){.phoneqr{display:none}}
