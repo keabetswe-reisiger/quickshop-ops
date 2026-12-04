@@ -132,6 +132,78 @@ html[data-bg=reisiger] .side a[aria-current=page] i{color:#11100d}
 html[data-bg=reisiger] .item{border-color:#272421}
 html[data-bg=reisiger] .backd{background:transparent;color:#c9a66e;border:1px solid #272421!important;font:600 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
 html[data-bg=reisiger] .tabbar button{font-family:var(--mono)}
+/* 10 reisiger light: the reisiger.io look. Near-black, warm card, hairline borders, gold glow, gold primary with near-black text */
+html[data-bg=rlight]{color-scheme:light;--blue:#8fb0f0;--blue-soft:#8fb0f0;--green:#4cc38a;--green-bg:rgba(76,195,138,.14);--orange:#f0a73a;--orange-bg:rgba(240,167,58,.14);--red:#e5534b;--red-bg:rgba(229,83,75,.16);--grey-bg:rgba(154,167,189,.12);--shadow:none;--bg:#ffffff;--card:#fbf9f5;--card2:#f1ede5;--line:#e6e0d4;--ink:#11100d;--muted:#6b655c;--gold:#8a6727;--gold-fill:#c9a66e;--gold-ink:#11100d;--red:#c0392b;--green:#11805a;--orange:#a86200;
+  background:radial-gradient(60% 40% at 50% 0%,rgba(201,168,108,.28),transparent 70%) no-repeat,radial-gradient(40% 30% at 100% 100%,rgba(201,168,108,.08),transparent 70%) no-repeat,#ffffff;background-attachment:fixed}
+html[data-bg=rlight] .topbar,html[data-bg=rlight] .brandbar{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);color:#11100d;border-bottom:1px solid #e6e0d4;position:sticky}
+html[data-bg=rlight] .brandbar::after,html[data-bg=rlight] .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#c9a86c,transparent)}
+html[data-bg=rlight] .topbar,html[data-bg=rlight] .brandbar{position:sticky}
+html[data-bg=rlight] .bname{font-weight:800;letter-spacing:-.01em}html[data-bg=rlight] .bname b{color:#8a6727}
+html[data-bg=rlight] .topbar button,html[data-bg=rlight] .brandbar button{color:#8a6727!important;background:transparent;border:1px solid #e6e0d4!important}
+html[data-bg=rlight] .card,html[data-bg=rlight] .tile,html[data-bg=rlight] .hero,html[data-bg=rlight] .banner,html[data-bg=rlight] .side,html[data-bg=rlight] .menugrid .tile{border:1px solid #e6e0d4!important;box-shadow:none}
+html[data-bg=rlight] .hero{position:relative;overflow:hidden;background:radial-gradient(55% 90% at 50% 0%,rgba(201,168,108,.30),transparent 72%),#fbf9f5;border-radius:1rem}
+html[data-bg=rlight] .hero::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,#c9a86c,transparent)}
+html[data-bg=rlight] .hero h1{color:#11100d;font-weight:800;letter-spacing:-.025em}
+html[data-bg=rlight] .hero small,html[data-bg=rlight] .hero .lede,html[data-bg=rlight] .hero .muted{color:#8a6727}
+html[data-bg=rlight] .card>h2,html[data-bg=rlight] .page>h2{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.14em;color:#8a6727}
+html[data-bg=rlight] input,html[data-bg=rlight] select,html[data-bg=rlight] textarea{background:#f1ede5!important;border:1px solid #e6e0d4!important;color:#11100d}
+html[data-bg=rlight] input:focus,html[data-bg=rlight] select:focus,html[data-bg=rlight] textarea:focus{outline:0;border-color:#c9a66e!important;box-shadow:0 0 0 3px rgba(201,166,110,.22)}
+html[data-bg=rlight] .btn,html[data-bg=rlight] .seg button.on,html[data-bg=rlight] .side a[aria-current=page]{background:#c9a66e;border-color:#c9a66e;color:#11100d;font-weight:700}
+html[data-bg=rlight] .btn:hover{background:#d8b87f}
+html[data-bg=rlight] .btn.sec{background:transparent;color:#8a6727;border:1px solid rgba(201,166,110,.55)!important}
+html[data-bg=rlight] .btn.ok{background:#11805a;border-color:#11805a;color:#07130d}
+html[data-bg=rlight] .btn.warn{background:#a86200;border-color:#a86200;color:#1a1100}
+html[data-bg=rlight] .btn.danger{background:#b42318;border-color:#b42318;color:#fff}
+html[data-bg=rlight] .tabbar{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid #e6e0d4}
+html[data-bg=rlight] .tabbar button{color:#6b655c}html[data-bg=rlight] .tabbar button.on{color:#8a6727}
+html[data-bg=rlight] .tile:hover,html[data-bg=rlight] .side a:hover{border-color:rgba(201,166,110,.6)!important}
+html[data-bg=rlight] .chip.green{background:rgba(17,128,90,.14);color:#11805a}
+html[data-bg=rlight] .banner.red{color:#9b2a1f}html[data-bg=rlight] .banner.orange{color:#8a5200}html[data-bg=rlight] .banner.green{color:#0d6a4a}html[data-bg=rlight] .banner.grey{color:#6b655c;background:#f1ede5}
+html[data-bg=rlight] .toast{background:#fbf9f5;color:#11100d;border-color:#c9a66e}
+html[data-bg=rlight] .sheet{background:#ffffff}
+html[data-bg=rlight] .sheet-wrap{background:rgba(10,19,34,.45)}
+html[data-bg=rlight] .btrack{border-color:#d9d2c4}
+@media(max-width:700px){html[data-bg=rlight] .topbar{background:rgba(255,255,255,.85)}html[data-bg=rlight] .tabbar{background:rgba(255,255,255,.92)}html[data-bg=rlight] .card{border-radius:20px}}
+
+/* reisiger.io build: numbered section markers with hairline, gold-full-stop headings, glow-corner cards, pill buttons and tags */
+html[data-bg=rlight] .page,html[data-bg=rlight] .stage-c{counter-reset:sec}
+html[data-bg=rlight] .card>h2,html[data-bg=rlight] .card>.row>h2,html[data-bg=rlight] .page>h2{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+html[data-bg=rlight] .card>h2::before,html[data-bg=rlight] .page>h2::before{counter-increment:sec;content:"/0" counter(sec);color:#8a6727;letter-spacing:.1em}
+html[data-bg=rlight] .card>h2::after,html[data-bg=rlight] .page>h2::after{content:"";flex:1;height:1px;background:#e6e0d4}
+html[data-bg=rlight] .card,html[data-bg=rlight] .tile{background:radial-gradient(circle at 100% 0,rgba(201,168,108,.13),transparent 42%),#fbf9f5;padding:20px;transition:border-color .2s,transform .2s}
+html[data-bg=rlight] .tile{border-radius:1rem}
+html[data-bg=rlight] .tile:hover{transform:translateY(-2px)}
+html[data-bg=rlight] .tile.red{background:radial-gradient(circle at 100% 0,rgba(192,57,43,.18),transparent 45%),#fbf9f5;border-color:rgba(192,57,43,.45)!important}
+html[data-bg=rlight] .tile.orange{background:radial-gradient(circle at 100% 0,rgba(168,98,0,.16),transparent 45%),#fbf9f5;border-color:rgba(168,98,0,.4)!important}
+html[data-bg=rlight] .tile.green{background:radial-gradient(circle at 100% 0,rgba(17,128,90,.14),transparent 45%),#fbf9f5;border-color:rgba(17,128,90,.4)!important}
+html[data-bg=rlight] .hero{padding:38px 36px 34px;border-radius:1.25rem}
+html[data-bg=rlight] .hero h1{font-size:clamp(34px,5.2vw,64px);line-height:1.04}
+html[data-bg=rlight] .hero h1::after{content:".";color:#8a6727}
+html[data-bg=rlight] .hero .lede,html[data-bg=rlight] .hero small{display:flex;align-items:center;gap:12px;margin-top:14px;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.16em}
+html[data-bg=rlight] .hero .lede::before{content:"";width:34px;height:1px;background:#c9a66e}
+html[data-bg=rlight] .btn,html[data-bg=rlight] .backd,html[data-bg=rlight] .topbar button,html[data-bg=rlight] .brandbar button,html[data-bg=rlight] .seg button,html[data-bg=rlight] .btn.sec{border-radius:999px!important}
+html[data-bg=rlight] .btn{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;padding-left:22px;padding-right:22px}
+html[data-bg=rlight] .chip{border-radius:999px;border:1px solid currentColor;background:transparent!important;font:600 .66rem var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:3px 10px}
+html[data-bg=rlight] .bname{font-size:1.02rem}
+html[data-bg=rlight] .brandbar{padding-left:clamp(18px,4vw,64px);padding-right:clamp(18px,4vw,64px)}
+html[data-bg=rlight] .brandbar .who{font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+html[data-bg=rlight] .side{border-radius:1rem;background:#fbf9f5}
+html[data-bg=rlight] .side a{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;border-radius:999px}
+html[data-bg=rlight] .side a i{color:#8a6727}
+html[data-bg=rlight] .side a[aria-current=page] i{color:#11100d}
+html[data-bg=rlight] .item{border-color:#e6e0d4}
+html[data-bg=rlight] .backd{background:transparent;color:#8a6727;border:1px solid #e6e0d4!important;font:600 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+html[data-bg=rlight] .tabbar button{font-family:var(--mono)}
+html[data-bg=rlight] .btn.ok{background:#11805a;border-color:#11805a;color:#fff}
+html[data-bg=rlight] .btn.warn{background:#e8a33a;border-color:#e8a33a;color:#1a1100}
+html[data-bg=rlight] .btn.danger{background:#c0392b;border-color:#c0392b;color:#fff}
+html[data-bg=rlight] .btn:hover{background:#d8b87f}
+html[data-bg=rlight] .side a[aria-current=page],html[data-bg=rlight] .seg button.on{color:#11100d}
+html[data-bg=rlight] .toast{background:#11100d;color:#fff}
+html[data-bg=rlight] .topbar,html[data-bg=rlight] .brandbar{color:#11100d}
+html[data-bg=rlight] .brandbar::after,html[data-bg=rlight] .topbar::after{background:linear-gradient(90deg,transparent,#c9a86c,transparent)}
+html[data-bg=rlight] .chip.green{background:transparent;color:#11805a}
+html[data-bg=rlight] .btrack{border-color:#cfc7b8}
 html[data-bg] body{background:transparent}
 /* picker */
 .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
