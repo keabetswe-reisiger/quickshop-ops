@@ -1,6 +1,8 @@
 /* Background picker: 6 looks, saved per device. */
 (function () {
   const LOOKS = [
+    ['rblend', 'Reisiger + Blend', 'linear-gradient(#0f1d36 0 28%,#fbf9f4 28% 62%,#e9f0e3 62%)'],
+    ['rgrad', 'Reisiger + Gradient', 'radial-gradient(70% 70% at 50% 0%,#e3cfa6 0,transparent 70%),linear-gradient(#fbf9f4,#e4dfd4)'],
     ['rlight', 'Reisiger white', 'radial-gradient(70% 90% at 50% 0%,#e3cfa6 0,#ffffff 72%)'],
     ['reisiger', 'Reisiger', 'radial-gradient(70% 90% at 50% 0%,#c9a66e 0,#141210 70%)'],
     ['white', 'White', '#ffffff'],
@@ -12,7 +14,7 @@
     ['blend', 'Blend', 'linear-gradient(#0f1d36 0 30%,#faf8f3 30% 60%,#e1e9dc 60%)'],
     ['night', 'Night blend', 'linear-gradient(#0a1322 0 30%,#12302a 30% 65%,#c9a66e 65% 70%,#0a1322 70%)']
   ];
-  const COLORS = { white: '#ffffff', ivory: '#faf8f3', gradient: '#faf8f3', band: '#0f1d36', fairway: '#f3f6f1', dark: '#0a1322', blend: '#0f1d36', reisiger: '#0d0c0a', rlight: '#ffffff', night: '#0a1322' };
+  const COLORS = { white: '#ffffff', ivory: '#faf8f3', gradient: '#faf8f3', band: '#0f1d36', fairway: '#f3f6f1', dark: '#0a1322', blend: '#0f1d36', reisiger: '#0d0c0a', rlight: '#ffffff', rblend: '#0f1d36', rgrad: '#fbf9f4', night: '#0a1322' };
   const cur = () => { try { return localStorage.getItem('qso-bg') || 'rlight'; } catch (e) { return 'white'; } };
   QS.applyLook = k => {
     document.documentElement.setAttribute('data-bg', k);
