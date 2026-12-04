@@ -184,9 +184,21 @@
     const g = QS.draftOrders()[+el.dataset.gi], lines = g.lines.map(l => { const i = document.querySelector(`[data-ord="${el.dataset.gi}|${l.pid}"]`); return { pid: l.pid, qty: QS.num(i && i.value) }; }).filter(l => l.qty > 0);
     const o = { id: QS.uid(), ts: Date.now(), supplier: g.supplier, lines, by: QS.user.id }; S().orders.push(o); QS.save(); QS.acts.orderShow({ dataset: { id: o.id } });
   };
+  const waNum = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '27' + d.slice(1); return d; };
   QS.acts.orderShow = el => {
-    const o = QS.byId(S().orders, el.dataset.id), t = orderText(o);
-    QS.sheet('Order: ' + o.supplier, `<pre class="pre">${QS.esc(t)}</pre><div class="btns"><a class="btn ok" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Send on WhatsApp</a><button class="btn sec" data-act="copyText" data-t="${QS.esc(t)}">Copy text</button></div>`);
+    const o = QS.byId(S().orders, el.dataset.id), t = orderText(o), ph = (S().settings.supplierPhones || {})[o.supplier] || '';
+    QS.sheet('Order: ' + o.supplier, `<pre class="pre">${QS.esc(t)}</pre>
+      <label>${QS.esc(o.supplier)} WhatsApp number (saved for next time)</label>
+      <input id="wanum" type="tel" inputmode="tel" placeholder="e.g. 082 123 4567" value="${QS.esc(ph)}">
+      <div class="btns"><button class="btn ok" data-act="orderWa" data-id="${o.id}">Send on WhatsApp</button><button class="btn sec" data-act="copyText" data-t="${QS.esc(t)}">Copy text</button></div>
+      <p class="muted">It opens WhatsApp with the order typed in. You still tap Send inside WhatsApp.</p>`);
+  };
+  QS.acts.orderWa = el => {
+    const o = QS.byId(S().orders, el.dataset.id), t = orderText(o), raw = (document.getElementById('wanum') || {}).value || '', n = waNum(raw);
+    if (n.length < 10) { QS.toast('Type the supplier WhatsApp number first'); return; }
+    S().settings.supplierPhones = S().settings.supplierPhones || {}; S().settings.supplierPhones[o.supplier] = raw.trim(); QS.save();
+    const url = `https://wa.me/${n}?text=${encodeURIComponent(t)}`;
+    const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
   };
   QS.acts.copyText = el => { navigator.clipboard && navigator.clipboard.writeText(el.dataset.t).then(() => QS.toast('Copied')); };
 
