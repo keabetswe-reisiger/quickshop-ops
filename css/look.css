@@ -394,6 +394,17 @@ html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .m
 html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .menugrid .tile.red,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.red{border-bottom:2px solid var(--red)!important}
 html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .menugrid .tile.orange,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.orange{border-bottom:2px solid var(--orange)!important}
 html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .menugrid .tile.green,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.green{border-bottom:2px solid var(--green)!important}
+
+/* dark reisiger: also flatten fields, menu button and sheets */
+html[data-bg=reisiger] input,html[data-bg=reisiger] select,html[data-bg=reisiger] textarea{background:transparent!important;border:0!important;border-bottom:1px solid #3a3631!important;border-radius:0!important;padding-left:2px;padding-right:2px}
+html[data-bg=reisiger] input:focus,html[data-bg=reisiger] select:focus,html[data-bg=reisiger] textarea:focus{border-bottom-color:#c9a66e!important;box-shadow:none}
+html[data-bg=reisiger] #sbt,html[data-bg=reisiger] .stk button.backd,html[data-bg=reisiger] .backd{background:transparent!important;border:0!important}
+html[data-bg=reisiger] .sheet{border:0!important;border-radius:0!important;border-top:1px solid #c9a66e!important}
+html[data-bg=reisiger] .sheet .x{background:transparent!important;border:0!important}
+html[data-bg=reisiger] .pre,html[data-bg=reisiger] .who button,html[data-bg=reisiger] .login .who button,html[data-bg=reisiger] .seg button:not(.on){background:transparent!important;border:0!important;border-bottom:1px solid #272421!important;border-radius:0!important}
+html[data-bg=reisiger] .who button.on,html[data-bg=reisiger] .login .who button.on{border-bottom-color:#c9a66e!important}
+html[data-bg=reisiger] .btn.sec,html[data-bg=reisiger] .topbar button,html[data-bg=reisiger] .brandbar button{background:transparent!important}
+html[data-bg=reisiger] .toast{border-radius:999px}
 html[data-bg] body{background:transparent}
 /* picker */
 .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}

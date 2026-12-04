@@ -15,7 +15,7 @@
     ['night', 'Night blend', 'linear-gradient(#0a1322 0 30%,#12302a 30% 65%,#c9a66e 65% 70%,#0a1322 70%)']
   ];
   const COLORS = { white: '#ffffff', ivory: '#faf8f3', gradient: '#faf8f3', band: '#0f1d36', fairway: '#f3f6f1', dark: '#0a1322', blend: '#0f1d36', reisiger: '#0d0c0a', rlight: '#ffffff', rblend: '#0f1d36', rgrad: '#fbf9f4', night: '#0a1322' };
-  const cur = () => { try { return localStorage.getItem('qso-bg') || 'rlight'; } catch (e) { return 'white'; } };
+  const cur = () => { try { return localStorage.getItem('qso-bg') || 'reisiger'; } catch (e) { return 'white'; } };
   QS.applyLook = k => {
     document.documentElement.setAttribute('data-bg', k);
     const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = COLORS[k] || '#ffffff';
