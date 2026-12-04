@@ -371,6 +371,29 @@ html[data-bg=rgrad] .hero{background:radial-gradient(55% 90% at 50% 0%,rgba(201,
 html[data-bg=rgrad] .side{background:#fffefb}
 html[data-bg=rgrad] .topbar,html[data-bg=rgrad] .brandbar{background:rgba(251,249,244,.85)}
 @media(max-width:700px){html[data-bg=rgrad] .topbar{background:rgba(251,249,244,.85)}html[data-bg=rgrad] .tabbar{background:rgba(251,249,244,.95)}}
+
+/* no enclosures: content sits straight on the page; the numbered hairline headings do the separating */
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .card,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .hero,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .side,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .banner,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .stk{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .card{padding:6px 0 10px;margin:22px 0}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .hero{padding:26px 0 22px;margin-bottom:6px;overflow:visible}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .hero::after{left:0;right:0}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .hero::before{content:none}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .side{padding:0}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;border-radius:0!important;padding:16px 4px;min-height:0}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile:hover{transform:none;border-bottom-color:#c9a66e!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.red,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.orange,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.green{background:none!important;box-shadow:none!important;border-radius:0!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.red{border-bottom:2px solid var(--red)!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.orange{border-bottom:2px solid var(--orange)!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.green{border-bottom:2px solid var(--green)!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .banner{padding:8px 0 8px 14px;border-left:2px solid currentColor!important;background:none!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .banner.grey{background:none!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .side a{border-radius:999px}
+@media(max-width:700px){html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .card{border-radius:0;padding:4px 0 8px;margin:20px 0}html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile{border-radius:0}html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .page{padding:6px 18px}}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .menugrid .tile,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) button.tile{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;border-radius:0!important;padding:16px 4px}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .menugrid .tile:hover,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile:hover{border-bottom-color:#c9a66e!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .menugrid .tile.red,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.red{border-bottom:2px solid var(--red)!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .menugrid .tile.orange,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.orange{border-bottom:2px solid var(--orange)!important}
+html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .menugrid .tile.green,html:is([data-bg=reisiger],[data-bg=rlight],[data-bg=rblend],[data-bg=rgrad]) .tile.green{border-bottom:2px solid var(--green)!important}
 html[data-bg] body{background:transparent}
 /* picker */
 .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
