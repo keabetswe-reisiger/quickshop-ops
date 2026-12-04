@@ -7,9 +7,10 @@
     ['band', 'Navy band', 'linear-gradient(#0f1d36 0 45%,#fff 45%)'],
     ['fairway', 'Fairway', 'repeating-linear-gradient(90deg,#f3f6f1 0 12px,#e2ebdd 12px 24px)'],
     ['dark', 'Dark', '#0a1322'],
-    ['blend', 'Blend', 'linear-gradient(#0f1d36 0 30%,#faf8f3 30% 60%,#e1e9dc 60%)']
+    ['blend', 'Blend', 'linear-gradient(#0f1d36 0 30%,#faf8f3 30% 60%,#e1e9dc 60%)'],
+    ['night', 'Night blend', 'linear-gradient(#0a1322 0 30%,#12302a 30% 65%,#c9a66e 65% 70%,#0a1322 70%)']
   ];
-  const COLORS = { white: '#ffffff', ivory: '#faf8f3', gradient: '#faf8f3', band: '#0f1d36', fairway: '#f3f6f1', dark: '#0a1322', blend: '#0f1d36' };
+  const COLORS = { white: '#ffffff', ivory: '#faf8f3', gradient: '#faf8f3', band: '#0f1d36', fairway: '#f3f6f1', dark: '#0a1322', blend: '#0f1d36', night: '#0a1322' };
   const cur = () => { try { return localStorage.getItem('qso-bg') || 'blend'; } catch (e) { return 'white'; } };
   QS.applyLook = k => {
     document.documentElement.setAttribute('data-bg', k);

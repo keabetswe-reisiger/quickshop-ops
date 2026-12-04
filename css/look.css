@@ -51,6 +51,24 @@ html[data-bg=blend] .tabbar button{color:#aab6cc}
 html[data-bg=blend] .tabbar button.on{color:#e3c88f}
 html[data-bg=blend] .toast{background:#0f1d36}
 @media(max-width:700px){html[data-bg=blend] .topbar{background:#0f1d36}html[data-bg=blend] .tabbar{background:#0f1d36}}
+
+/* 8 night blend: dark navy page + gold contour lines, deep fairway-green panels, navy hero and bars */
+html[data-bg=night]{color-scheme:dark;--bg:#0a1322;--card:#111d33;--card2:#16253f;--line:#233553;--ink:#f3efe6;--muted:#9aa7bd;--gold:#c9a66e;--blue:#8fb0f0;--blue-soft:#8fb0f0;--green:#4cc38a;--green-bg:rgba(76,195,138,.14);--orange:#f0a73a;--orange-bg:rgba(240,167,58,.14);--red:#e5534b;--red-bg:rgba(229,83,75,.16);--grey-bg:rgba(154,167,189,.12);--shadow:none;--card:#12302a;--card2:#1a4036;--line:#2a5648;--green:#5fd49c;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cpath d='M0 30 Q100 16 200 30 T400 30' fill='none' stroke='%23c9a66e' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 70 Q100 88 200 70 T400 70' fill='none' stroke='%23c9a66e' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 110 Q100 88 200 110 T400 110' fill='none' stroke='%23c9a66e' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 150 Q100 164 200 150 T400 150' fill='none' stroke='%23c9a66e' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 190 Q100 172 200 190 T400 190' fill='none' stroke='%23c9a66e' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 230 Q100 252 200 230 T400 230' fill='none' stroke='%23c9a66e' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 270 Q100 256 200 270 T400 270' fill='none' stroke='%23c9a66e' stroke-opacity='0.22' stroke-width='1.2'/%3E%3C/svg%3E"),repeating-linear-gradient(90deg,transparent 0 56px,rgba(76,195,138,.04) 56px 112px),#0a1322;background-attachment:fixed}
+html[data-bg=night] .topbar,html[data-bg=night] .brandbar{background:#0a1322;color:#f3efe6;backdrop-filter:none}
+html[data-bg=night] .topbar button,html[data-bg=night] .brandbar button{color:#e3c88f!important}
+html[data-bg=night] .brandbar button{background:rgba(255,255,255,.08)}
+html[data-bg=night] .hero{background:linear-gradient(135deg,#0f1d36,#1a2f55);color:#f3efe6}
+html[data-bg=night] .hero h1{color:#faf8f3}
+html[data-bg=night] .hero small,html[data-bg=night] .hero .lede,html[data-bg=night] .hero .muted{color:#e3c88f}
+html[data-bg=night] .tabbar{background:#0a1322}
+html[data-bg=night] .tabbar button{color:#9aa7bd}
+html[data-bg=night] .tabbar button.on{color:#e3c88f}
+html[data-bg=night] .banner.red{color:#ff9d96}html[data-bg=night] .banner.orange{color:#f5c26d}html[data-bg=night] .banner.green{color:#7fdcae}
+html[data-bg=night] .btn.ok{color:#07130d}
+html[data-bg=night] .toast{background:#1a4036;color:#f3efe6}
+html[data-bg=night] .sheet-wrap{background:rgba(3,8,16,.72)}
+@media(max-width:700px){html[data-bg=night] .topbar{background:#0a1322}html[data-bg=night] .tabbar{background:#0a1322}}
 html[data-bg] body{background:transparent}
 /* picker */
 .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}

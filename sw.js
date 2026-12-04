@@ -1,4 +1,4 @@
-const CACHE = 'qso-shell-v12';
+const CACHE = 'qso-shell-v13';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './fonts/manrope-latin.woff2', './fonts/geistmono-latin.woff2', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './css/app.css', './css/look.css',
   './js/zxing.min.js', './js/store.js', './js/seed.js', './js/auth.js', './js/stock.js', './js/checks.js',
   './js/today.js', './js/me.js', './js/office.js', './js/office2.js', './js/app.js', './js/look.js'];
