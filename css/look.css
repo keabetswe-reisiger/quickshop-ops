@@ -35,6 +35,22 @@ html[data-bg=dark] .btn.ok{color:#07130d}
 html[data-bg=dark] .toast{background:#16253f;color:#f3efe6}
 html[data-bg=dark] .sheet-wrap{background:rgba(3,8,16,.72)}
 
+
+/* 7 blend: ivory page + contour lines + mower stripes, navy bars and hero, fairway panels, gold accents */
+html[data-bg=blend]{--bg:#faf8f3;--card:#edf2e8;--card2:#dfe8d9;--line:#cfdac8;--green:#14724f;--gold:#8a6727;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Cpath d='M0 30 Q100 16 200 30 T400 30' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 70 Q100 88 200 70 T400 70' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 110 Q100 88 200 110 T400 110' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 150 Q100 164 200 150 T400 150' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 190 Q100 172 200 190 T400 190' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 230 Q100 252 200 230 T400 230' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M0 270 Q100 256 200 270 T400 270' fill='none' stroke='%238a6727' stroke-opacity='0.22' stroke-width='1.2'/%3E%3C/svg%3E") ,repeating-linear-gradient(90deg,transparent 0 56px,rgba(50,110,60,.03) 56px 112px),#faf8f3;background-attachment:fixed}
+html[data-bg=blend] .topbar,html[data-bg=blend] .brandbar{background:#0f1d36;color:#fff;backdrop-filter:none}
+html[data-bg=blend] .topbar h1,html[data-bg=blend] .bname,html[data-bg=blend] .brandbar .who{color:#fff}
+html[data-bg=blend] .brandbar button,html[data-bg=blend] .topbar button{color:#e3c88f!important}
+html[data-bg=blend] .brandbar button{background:rgba(255,255,255,.1)}
+html[data-bg=blend] .hero{background:linear-gradient(135deg,#0f1d36,#1a2f55);color:#faf8f3}
+html[data-bg=blend] .hero h1,html[data-bg=blend] .hero h2{color:#faf8f3}
+html[data-bg=blend] .hero small,html[data-bg=blend] .hero .muted,html[data-bg=blend] .hero .lede{color:#e3c88f}
+html[data-bg=blend] .tabbar{background:#0f1d36}
+html[data-bg=blend] .tabbar button{color:#aab6cc}
+html[data-bg=blend] .tabbar button.on{color:#e3c88f}
+html[data-bg=blend] .toast{background:#0f1d36}
+@media(max-width:700px){html[data-bg=blend] .topbar{background:#0f1d36}html[data-bg=blend] .tabbar{background:#0f1d36}}
 html[data-bg] body{background:transparent}
 /* picker */
 .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
