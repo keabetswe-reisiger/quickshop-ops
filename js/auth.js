@@ -158,7 +158,9 @@
     const n = waNum(resetTarget(u)); if (n.length < 10) return;
     const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
     const text = `${(QS.state.settings && QS.state.settings.shopName) || QS.APP_NAME}: your password reset code for ${u.name} is ${code}. It works for ${RESET_MIN} minutes. Never share it with anyone.`;
-    const url = `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+    const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    // phone: wa.me opens the WhatsApp app; PC: go straight to WhatsApp Web (skips the two landing pages)
+    const url = (mobile ? 'https://wa.me/' + n + '?' : 'https://web.whatsapp.com/send?phone=' + n + '&') + 'text=' + encodeURIComponent(text);
     // open WhatsApp straight away, inside the tap (browsers block it after any waiting); never navigate away from the app
     window.open(url, '_blank', 'noopener');
     codeSheet(url);
