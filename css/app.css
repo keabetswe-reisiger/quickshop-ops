@@ -284,3 +284,6 @@ input,select,textarea{color:var(--ink)}
 .signin .btn{width:100%}
 .signin .link.back{background:none;border:0;color:var(--gold);padding:10px 0;font:inherit;cursor:pointer;display:block;margin-top:14px}
 .who1{margin-top:2px}
+.pwrow{display:flex;align-items:center;gap:8px}.pwrow input{flex:1}.pwrow .link{background:none;border:0;color:var(--gold);padding:10px;font:inherit;cursor:pointer}
+.signin .link,.login .link{background:none!important;border:0!important;color:var(--gold);font:inherit;cursor:pointer;padding:10px}
+.signin form .btn{margin-top:14px}

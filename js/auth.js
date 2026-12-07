@@ -1,4 +1,4 @@
-/* Setup, login by name + PIN (salted SHA-256, throttled), auto-lock. */
+/* Setup, login by name + password (salted SHA-256, throttled), auto-lock. */
 (function () {
   const QS = window.QS;
   const IDLE_MS = 10 * 60 * 1000;
@@ -46,14 +46,14 @@
     return { ok: true, name: tidy };
   };
 
-  // ---- PIN rule: 4-8 digits, not all the same digit, not a straight run (1234, 4321) ----
-  QS.checkPin = pin => {
-    pin = String(pin || '');
-    if (!/^[0-9]{4,8}$/.test(pin)) return 'The PIN must be 4 to 8 digits';
-    if (/^(\d)\1+$/.test(pin)) return 'That PIN is too easy to guess (all the same digit). Pick another.';
-    const dg = pin.split('').map(Number);
-    const step = dg[1] - dg[0];
-    if ((step === 1 || step === -1) && dg.every((x, i) => i === 0 || x - dg[i - 1] === step)) return 'That PIN is too easy to guess (a straight run like 1234). Pick another.';
+  // ---- Password rule: 8-64 characters, at least one letter and one number, not a common one ----
+  QS.checkPin = pw => {
+    pw = String(pw || '');
+    if (pw.length < 8) return 'The password must be at least 8 characters';
+    if (pw.length > 64) return 'The password must be at most 64 characters';
+    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'The password needs at least one letter and one number';
+    if (/^(.)\1+$/.test(pw)) return 'That password is too easy to guess. Pick another.';
+    if (['password1', 'password123', 'qwerty123', 'abc12345', 'letmein1', 'welcome1', 'admin123', 'iloveyou1'].includes(pw.toLowerCase())) return 'That password is too common. Pick another.';
     return null;
   };
 
@@ -74,10 +74,10 @@
           <form data-form="setup">
             <label>Shop name</label><input name="shop" required autocomplete="off" value="${QS.esc(QS.APP_NAME)}">
             <label>Manager name</label><input name="name" required autocomplete="off">
-            <label>Manager WhatsApp number (PIN reset codes are sent here)</label><input name="phone" type="tel" inputmode="tel" data-phone placeholder="e.g. 082 123 4567" required>
-            <label>Manager PIN (4 to 8 digits, not 1234 or 1111)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
-            <label>Repeat PIN</label><input name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
-            <p class="muted">Add your staff and products afterwards in Office. Staff get their own PIN.</p>
+            <label>Manager WhatsApp number (password reset codes are sent here)</label><input name="phone" type="tel" inputmode="tel" data-phone placeholder="e.g. 082 123 4567" required>
+            <label>Manager password (8+ characters, with a letter and a number)</label><input name="pin" type="password" autocomplete="new-password" minlength="8" required>
+            <label>Repeat password</label><input name="pin2" type="password" autocomplete="new-password" minlength="8" required>
+            <p class="muted">Add your staff and products afterwards in Office. Staff get their own password.</p>
             <button class="btn" type="submit">Create my shop</button>
           </form></div>
         ${QS.phoneQrHtml()}</div>`;
@@ -98,28 +98,16 @@
       <button type="button" class="link back" data-act="notMe">← Back to names</button>
       <div class="who1"><span class="av">${QS.esc(u.name.trim().charAt(0).toUpperCase())}</span><span><b>${QS.esc(u.name)}</b><br><span class="muted">${QS.roleLabel(u.role)}</span></span>
         </div>
-      <form data-form="login"><label>Enter your PIN</label>
-        <input name="pin" type="hidden" value="">
-        <div class="dots" id="pindots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
-        <div class="keypad">${keys}</div>
+      <form data-form="login"><label>Password</label>
+        <div class="pwrow"><input name="pin" id="pw" type="password" autocomplete="current-password" ${left > 0 ? 'disabled' : ''} required autofocus>
+          <button type="button" class="link" data-act="showPw">Show</button></div>
         ${left > 0 ? `<div class="banner red">Too many tries. Wait ${left} seconds.</div>` : ''}
         <button class="btn" type="submit" ${left > 0 ? 'disabled' : ''}>Sign in</button>
-        <button type="button" class="link" data-act="forgot" style="display:block;margin:4px auto">Forgot your PIN?</button></form>
+        <button type="button" class="link" data-act="forgot" style="display:block;margin:4px auto">Forgot your password?</button></form>
       ${QS.installHtml ? QS.installHtml() : ''}</div>`;
   };
 
-  function pinSet(v) {
-    const i = document.querySelector('form[data-form=login] input[name=pin]'); if (!i) return;
-    i.value = v.slice(0, 8);
-    const d = document.getElementById('pindots'); if (!d) return;
-    const n = Math.max(4, i.value.length);
-    d.innerHTML = Array.from({ length: n }, (_, k) => `<i class="${k < i.value.length ? 'on' : ''}"></i>`).join('');
-  }
-  QS.acts.key = el => {
-    const i = document.querySelector('form[data-form=login] input[name=pin]'); if (!i) return;
-    const k = el.dataset.k;
-    pinSet(k === 'C' ? '' : k === '⌫' ? i.value.slice(0, -1) : i.value + k);
-  };
+  QS.acts.showPw = el => { const i = document.getElementById('pw'); if (!i) return; const show = i.type === 'password'; i.type = show ? 'text' : 'password'; el.textContent = show ? 'Hide' : 'Show'; };
   // ---- PIN reset by WhatsApp code (no server: the code goes out through the WhatsApp on this device) ----
   let reset = null; // { uid, hash, exp, tries }
   const waNum = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '27' + d.slice(1); return d; };
@@ -132,9 +120,9 @@
   QS.acts.forgot = () => {
     const u = QS.byId(QS.state.users, picked); if (!u) return;
     const ph = waNum(resetTarget(u));
-    if (ph.length < 10) return QS.sheet('Reset your PIN', `<p>No WhatsApp number is saved for ${QS.esc(u.name)} or for a manager yet.</p><p class="muted">Ask a manager to add it in Office, then Staff, then Edit. They can also set a new PIN for you there.</p>`);
+    if (ph.length < 10) return QS.sheet('Reset your password', `<p>No WhatsApp number is saved for ${QS.esc(u.name)} or for a manager yet.</p><p class="muted">Ask a manager to add it in Office, then Staff, then Edit. They can also set a new password for you there.</p>`);
     const who = u.phone ? 'your WhatsApp' : 'the manager\'s WhatsApp (' + QS.esc(QS.state.users.find(x => x.role === 'manager' && x.phone).name) + ')';
-    QS.sheet('Reset your PIN', `<p>We will send a 6-digit code to ${who}: <b>${maskNum(ph)}</b>.</p>
+    QS.sheet('Reset your password', `<p>We will send a 6-digit code to ${who}: <b>${maskNum(ph)}</b>.</p>
       <button class="btn ok" data-act="sendCode">Send code on WhatsApp</button>
       <p class="muted">WhatsApp opens with the message typed in. Tap Send inside WhatsApp, then type the code here. The code works for 10 minutes.</p>`);
   };
@@ -143,20 +131,20 @@
     const n = waNum(resetTarget(u)); if (n.length < 10) return;
     const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
     reset = { uid: u.id, hash: await sha('reset' + code), exp: Date.now() + 10 * 60 * 1000, tries: 0 };
-    const text = `${(QS.state.settings && QS.state.settings.shopName) || QS.APP_NAME}: your PIN reset code for ${u.name} is ${code}. It works for 10 minutes. Never share it with anyone.`;
+    const text = `${(QS.state.settings && QS.state.settings.shopName) || QS.APP_NAME}: your password reset code for ${u.name} is ${code}. It works for 10 minutes. Never share it with anyone.`;
     const url = `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
     const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
     QS.sheet('Enter the code', `<form data-form="resetPin"><label>6-digit code from WhatsApp</label>
       <input name="code" class="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
-      <label>New PIN (4 to 8 digits)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
-      <label>Repeat new PIN</label><input name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
-      <button class="btn" type="submit" style="margin-top:12px">Set new PIN and sign in</button>
+      <label>New password (8+ characters, with a letter and a number)</label><input name="pin" type="password" autocomplete="new-password" minlength="8" required>
+      <label>Repeat new password</label><input name="pin2" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn" type="submit" style="margin-top:12px">Set new password and sign in</button>
       <button type="button" class="link" data-act="sendCode" style="display:block;margin:8px auto">Send a new code</button></form>`);
   };
   QS.forms.resetPin = async (f, d) => {
     const u = reset && QS.byId(QS.state.users, reset.uid);
     if (!u || Date.now() > reset.exp) { reset = null; return QS.toast('That code has expired. Ask for a new one.'); }
-    if (d.pin !== d.pin2) return QS.toast('The two PINs do not match');
+    if (d.pin !== d.pin2) return QS.toast('The two passwords do not match');
     const pe = QS.checkPin(d.pin); if (pe) return QS.toast(pe);
     if ((await sha('reset' + d.code.trim())) !== reset.hash) {
       if (++reset.tries >= 3) { reset = null; QS.closeSheet(); return QS.toast('Too many wrong codes. Ask for a new one.'); }
@@ -164,9 +152,9 @@
     }
     await QS.setPin(u, d.pin); reset = null; QS.saveNow(); QS.closeSheet();
     QS.session.set({ id: u.id }); QS.user = u; picked = null; failed = 0; lockedUntil = 0;
-    QS.afterLogin(); QS.toast('PIN changed');
+    QS.afterLogin(); QS.toast('Password changed');
   };
-  QS.acts.resetDevice = () => QS.sheet('Reset this device', `<p>This <b>erases everything saved on this device</b>: staff, PINs, stock, checks and photos. Other devices are not affected. It cannot be undone.</p>
+  QS.acts.resetDevice = () => QS.sheet('Reset this device', `<p>This <b>erases everything saved on this device</b>: staff, passwords, stock, checks and photos. Other devices are not affected. It cannot be undone.</p>
     <form data-form="resetDevice"><label>Type RESET to confirm</label><input name="word" autocomplete="off" required>
     <button class="btn red" type="submit" style="margin-top:12px">Erase and start fresh</button></form>`);
   QS.forms.resetDevice = (f, d) => {
@@ -175,19 +163,14 @@
     QS.closeSheet(); picked = null; reset = null; QS.render(); QS.toast('Device reset');
   };
   QS.acts.notMe = () => { picked = null; QS.render(); };
-  document.addEventListener('keydown', e => {
-    const i = document.querySelector('form[data-form=login] input[name=pin]'); if (!i || e.ctrlKey || e.metaKey) return;
-    if (/^[0-9]$/.test(e.key)) pinSet(i.value + e.key);
-    else if (e.key === 'Backspace') pinSet(i.value.slice(0, -1));
-    else if (e.key === 'Escape') QS.acts.notMe();
-    else if (e.key === 'Enter') { e.preventDefault(); i.form.requestSubmit(); }
-  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('form[data-form=login]') && document.getElementById('sheet').hidden) QS.acts.notMe(); });
+
 
   QS.acts.pickUser = el => { picked = el.dataset.id; QS.render(); setTimeout(() => { const i = document.querySelector('input[name=pin]'); if (i) i.focus(); }, 30); };
   QS.acts.demo = async () => { await QS.seedDemo(); picked = null; QS.render(); QS.toast('Demo shop loaded'); };
 
   QS.forms.setup = async (f, d) => {
-    if (d.pin !== d.pin2) return QS.toast('The two PINs do not match');
+    if (d.pin !== d.pin2) return QS.toast('The two passwords do not match');
     const nc = QS.checkName(d.name); if (!nc.ok) return QS.toast(nc.msg);
     const pe = QS.checkPin(d.pin); if (pe) return QS.toast(pe);
     const pc = QS.checkPhone(d.phone, { required: true }); if (!pc.ok) return QS.toast(pc.msg);
@@ -212,7 +195,7 @@
     } else {
       failed++;
       if (failed >= 5) { lockedUntil = Date.now() + 60000; failed = 0; setTimeout(() => { if (!QS.user) QS.render(); }, 61000); }
-      QS.toast('Wrong PIN');
+      QS.toast('Wrong password');
       QS.render();
     }
   };
