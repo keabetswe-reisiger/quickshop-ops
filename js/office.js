@@ -40,6 +40,7 @@
       <label>WhatsApp number (for password reset codes)</label><input name="phone" type="tel" inputmode="tel" data-phone placeholder="e.g. 082 123 4567" value="${QS.esc(QS.fmtPhone(u.phone || ''))}">
       <label>${u.id ? 'New password (leave blank to keep)' : 'Password (8+ characters, with a letter and a number)'}</label><input name="pin" type="password" autocomplete="new-password" minlength="8" ${u.id ? '' : 'required'}>
       <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:400"><input type="checkbox" name="active" ${u.active !== false ? 'checked' : ''} style="width:24px;min-height:24px"> Works here</label>
+      ${QS.genBtnHtml()}
       <button class="btn" type="submit" style="margin-top:12px">Save</button></form>`);
   };
   QS.forms.staff = async (f, d) => {

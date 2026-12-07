@@ -57,6 +57,22 @@
     return null;
   };
 
+  // ---- Password generator: 12 random characters (no look-alikes), shown as xxxx-xxxx-xxxx ----
+  QS.genPassword = () => {
+    const L = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ', D = '23456789', ALL = L + D;
+    const rnd = n => { const a = new Uint32Array(1); let x; do { crypto.getRandomValues(a); x = a[0]; } while (x >= 4294967296 - (4294967296 % n)); return x % n; };
+    let c; do { c = Array.from({ length: 12 }, () => ALL[rnd(ALL.length)]); } while (!c.some(x => D.includes(x)) || !c.some(x => L.includes(x)));
+    return c.slice(0, 4).join('') + '-' + c.slice(4, 8).join('') + '-' + c.slice(8).join('');
+  };
+  QS.genBtnHtml = () => '<button type="button" class="btn sec" data-act="genPw" style="margin-top:10px">Generate a strong password</button><div class="genout"></div>';
+  QS.acts.genPw = el => {
+    const f = el.closest('form'); if (!f) return;
+    const pw = QS.genPassword();
+    ['pin', 'pin2'].forEach(n => { const i = f.querySelector('input[name=' + n + ']'); if (i) { i.value = pw; i.type = 'text'; } });
+    const o = f.querySelector('.genout');
+    if (o) o.innerHTML = `<p class="muted">Your new password: <b style="color:var(--ink);font-family:var(--mono,monospace)">${pw}</b> <button type="button" class="link" data-act="copyText" data-t="${pw}">Copy</button><br>Write it down or copy it before you save. It cannot be shown again.</p>`;
+  };
+
   QS.makeUser = async (name, role, shift, pin) => {
     const salt = QS.uid();
     return { id: QS.uid(), name, role, shift: shift || 'day', salt, pin: await sha(salt + pin), active: true };
@@ -78,6 +94,7 @@
             <label>Manager password (8+ characters, with a letter and a number)</label><input name="pin" type="password" autocomplete="new-password" minlength="8" required>
             <label>Repeat password</label><input name="pin2" type="password" autocomplete="new-password" minlength="8" required>
             <p class="muted">Add your staff and products afterwards in Office. Staff get their own password.</p>
+            ${QS.genBtnHtml()}
             <button class="btn" type="submit">Create my shop</button>
           </form></div>
         ${QS.phoneQrHtml()}</div>`;
@@ -138,6 +155,7 @@
       <input name="code" class="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
       <label>New password (8+ characters, with a letter and a number)</label><input name="pin" type="password" autocomplete="new-password" minlength="8" required>
       <label>Repeat new password</label><input name="pin2" type="password" autocomplete="new-password" minlength="8" required>
+      ${QS.genBtnHtml()}
       <button class="btn" type="submit" style="margin-top:12px">Set new password and sign in</button>
       <button type="button" class="link" data-act="sendCode" style="display:block;margin:8px auto">Send a new code</button></form>`);
   };
