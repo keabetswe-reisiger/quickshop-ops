@@ -45,7 +45,7 @@
       return `<div class="login signin">${head}
         <p class="muted">Who is working? Tap your name.</p>
         <div class="who">${users.map(u => `<button data-act="pickUser" data-id="${u.id}"><span class="av">${QS.esc(u.name.trim().charAt(0).toUpperCase())}</span><span><b>${QS.esc(u.name)}</b><br><span class="muted">${QS.roleLabel(u.role)}</span></span></button>`).join('')}</div>
-        ${QS.installHtml ? QS.installHtml() : ''}${QS.phoneQrHtml()}</div>`;
+        ${QS.installHtml ? QS.installHtml() : ''}<button type="button" class="link" data-act="resetDevice" style="display:block;margin:18px auto 0;color:var(--muted,#999)">Reset this device</button>${QS.phoneQrHtml()}</div>`;
     }
     const u = QS.byId(S.users, picked);
     const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k => `<button type="button" class="key" data-act="key" data-k="${k}" ${left > 0 ? 'disabled' : ''} aria-label="${k === 'C' ? 'Clear' : k === '⌫' ? 'Delete' : k}">${k}</button>`).join('');
@@ -119,6 +119,14 @@
     await QS.setPin(u, d.pin); reset = null; QS.saveNow(); QS.closeSheet();
     QS.session.set({ id: u.id }); QS.user = u; picked = null; failed = 0; lockedUntil = 0;
     QS.afterLogin(); QS.toast('PIN changed');
+  };
+  QS.acts.resetDevice = () => QS.sheet('Reset this device', `<p>This <b>erases everything saved on this device</b>: staff, PINs, stock, checks and photos. Other devices are not affected. It cannot be undone.</p>
+    <form data-form="resetDevice"><label>Type RESET to confirm</label><input name="word" autocomplete="off" required>
+    <button class="btn red" type="submit" style="margin-top:12px">Erase and start fresh</button></form>`);
+  QS.forms.resetDevice = (f, d) => {
+    if ((d.word || '').trim().toUpperCase() !== 'RESET') return QS.toast('Type RESET to confirm');
+    QS.reset(); try { indexedDB.deleteDatabase('qso-photos'); } catch { }
+    QS.closeSheet(); picked = null; reset = null; QS.render(); QS.toast('Device reset');
   };
   QS.acts.notMe = () => { picked = null; QS.render(); };
   document.addEventListener('keydown', e => {
