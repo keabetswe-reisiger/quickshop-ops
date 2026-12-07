@@ -1,4 +1,4 @@
-const CACHE = 'qso-shell-v24';
+const CACHE = 'qso-shell-v25';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './fonts/manrope-latin.woff2', './fonts/geistmono-latin.woff2', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/qr.svg', './css/app.css', './css/look.css',
   './js/zxing.min.js', './js/store.js', './js/seed.js', './js/auth.js', './js/stock.js', './js/checks.js',
   './js/today.js', './js/me.js', './js/office.js', './js/office2.js', './js/app.js', './js/look.js'];
@@ -14,7 +14,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  e.respondWith(fetch(r).then(res => {
+  e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => {
     const copy = res.clone();
     caches.open(CACHE).then(c => c.put(r, copy));
     return res;
