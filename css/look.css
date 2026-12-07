@@ -106,7 +106,7 @@ html[data-bg=reisiger] .btrack{border-color:#3a3631}
 /* reisiger.io build: numbered section markers with hairline, gold-full-stop headings, glow-corner cards, pill buttons and tags */
 html[data-bg=reisiger] .page,html[data-bg=reisiger] .stage-c{counter-reset:sec}
 html[data-bg=reisiger] .card>h2,html[data-bg=reisiger] .card>.row>h2,html[data-bg=reisiger] .page>h2{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-html[data-bg=reisiger] .card>h2::before,html[data-bg=reisiger] .page>h2::before{counter-increment:sec;content:"/0" counter(sec);color:#c9a66e;letter-spacing:.1em}
+html[data-bg=reisiger] .card>h2::before,html[data-bg=reisiger] .page>h2::before{content:none;display:none}
 html[data-bg=reisiger] .card>h2::after,html[data-bg=reisiger] .page>h2::after{content:"";flex:1;height:1px;background:#272421}
 html[data-bg=reisiger] .card,html[data-bg=reisiger] .tile{background:radial-gradient(circle at 100% 0,rgba(201,168,108,.13),transparent 42%),#141210;padding:20px;transition:border-color .2s,transform .2s}
 html[data-bg=reisiger] .tile{border-radius:1rem}
@@ -168,7 +168,7 @@ html[data-bg=rlight] .btrack{border-color:#d9d2c4}
 /* reisiger.io build: numbered section markers with hairline, gold-full-stop headings, glow-corner cards, pill buttons and tags */
 html[data-bg=rlight] .page,html[data-bg=rlight] .stage-c{counter-reset:sec}
 html[data-bg=rlight] .card>h2,html[data-bg=rlight] .card>.row>h2,html[data-bg=rlight] .page>h2{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-html[data-bg=rlight] .card>h2::before,html[data-bg=rlight] .page>h2::before{counter-increment:sec;content:"/0" counter(sec);color:#8a6727;letter-spacing:.1em}
+html[data-bg=rlight] .card>h2::before,html[data-bg=rlight] .page>h2::before{content:none;display:none}
 html[data-bg=rlight] .card>h2::after,html[data-bg=rlight] .page>h2::after{content:"";flex:1;height:1px;background:#e6e0d4}
 html[data-bg=rlight] .card,html[data-bg=rlight] .tile{background:radial-gradient(circle at 100% 0,rgba(201,168,108,.13),transparent 42%),#fbf9f5;padding:20px;transition:border-color .2s,transform .2s}
 html[data-bg=rlight] .tile{border-radius:1rem}
@@ -240,7 +240,7 @@ html[data-bg=rblend] .btrack{border-color:#d9d2c4}
 /* reisiger.io build: numbered section markers with hairline, gold-full-stop headings, glow-corner cards, pill buttons and tags */
 html[data-bg=rblend] .page,html[data-bg=rblend] .stage-c{counter-reset:sec}
 html[data-bg=rblend] .card>h2,html[data-bg=rblend] .card>.row>h2,html[data-bg=rblend] .page>h2{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-html[data-bg=rblend] .card>h2::before,html[data-bg=rblend] .page>h2::before{counter-increment:sec;content:"/0" counter(sec);color:#8a6727;letter-spacing:.1em}
+html[data-bg=rblend] .card>h2::before,html[data-bg=rblend] .page>h2::before{content:none;display:none}
 html[data-bg=rblend] .card>h2::after,html[data-bg=rblend] .page>h2::after{content:"";flex:1;height:1px;background:#e6e0d4}
 html[data-bg=rblend] .card,html[data-bg=rblend] .tile{background:radial-gradient(circle at 100% 0,rgba(201,168,108,.13),transparent 42%),#fbf9f5;padding:20px;transition:border-color .2s,transform .2s}
 html[data-bg=rblend] .tile{border-radius:1rem}
@@ -328,7 +328,7 @@ html[data-bg=rgrad] .btrack{border-color:#d9d2c4}
 /* reisiger.io build: numbered section markers with hairline, gold-full-stop headings, glow-corner cards, pill buttons and tags */
 html[data-bg=rgrad] .page,html[data-bg=rgrad] .stage-c{counter-reset:sec}
 html[data-bg=rgrad] .card>h2,html[data-bg=rgrad] .card>.row>h2,html[data-bg=rgrad] .page>h2{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-html[data-bg=rgrad] .card>h2::before,html[data-bg=rgrad] .page>h2::before{counter-increment:sec;content:"/0" counter(sec);color:#8a6727;letter-spacing:.1em}
+html[data-bg=rgrad] .card>h2::before,html[data-bg=rgrad] .page>h2::before{content:none;display:none}
 html[data-bg=rgrad] .card>h2::after,html[data-bg=rgrad] .page>h2::after{content:"";flex:1;height:1px;background:#e6e0d4}
 html[data-bg=rgrad] .card,html[data-bg=rgrad] .tile{background:radial-gradient(circle at 100% 0,rgba(201,168,108,.13),transparent 42%),#fbf9f5;padding:20px;transition:border-color .2s,transform .2s}
 html[data-bg=rgrad] .tile{border-radius:1rem}
