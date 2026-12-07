@@ -34,8 +34,7 @@
             <p class="muted">Add your staff and products afterwards in Office. Staff get their own PIN.</p>
             <button class="btn" type="submit">Create my shop</button>
           </form></div>
-        <div class="card"><h2>Just looking?</h2><p class="muted">Load a demo shop with staff, products, batches and checks so you can click around. Manager PIN 1234, staff PIN 1111.</p>
-          <button class="btn sec" data-act="demo">Try the demo shop</button></div>${QS.phoneQrHtml()}</div>`;
+        ${QS.phoneQrHtml()}</div>`;
     }
     const users = S.users.filter(u => u.active !== false);
     const left = Math.ceil((lockedUntil - Date.now()) / 1000);
