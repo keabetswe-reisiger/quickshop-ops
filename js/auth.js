@@ -127,6 +127,7 @@
   QS.acts.showPw = el => { const i = document.getElementById('pw'); if (!i) return; const show = i.type === 'password'; i.type = show ? 'text' : 'password'; el.textContent = show ? 'Hide' : 'Show'; };
   // ---- PIN reset by WhatsApp code (no server: the code goes out through the WhatsApp on this device) ----
   let reset = null; // { uid, hash, exp, tries }
+  const RESET_MIN = 15;
   const waNum = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '27' + d.slice(1); return d; };
   const maskNum = n => n.length > 6 ? n.slice(0, 4) + ' ••• ' + n.slice(-3) : n;
   function resetTarget(u) {
@@ -143,21 +144,25 @@
       <button class="btn ok" data-act="sendCode">Send code on WhatsApp</button>
       <p class="muted">WhatsApp opens with the message typed in. Tap Send inside WhatsApp, then type the code here. The code works for 10 minutes.</p>`);
   };
-  QS.acts.sendCode = async () => {
-    const u = QS.byId(QS.state.users, picked); if (!u) return;
-    const n = waNum(resetTarget(u)); if (n.length < 10) return;
-    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
-    reset = { uid: u.id, hash: await sha('reset' + code), exp: Date.now() + 10 * 60 * 1000, tries: 0 };
-    const text = `${(QS.state.settings && QS.state.settings.shopName) || QS.APP_NAME}: your password reset code for ${u.name} is ${code}. It works for 10 minutes. Never share it with anyone.`;
-    const url = `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
-    const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
-    QS.sheet('Enter the code', `<form data-form="resetPin"><label>6-digit code from WhatsApp</label>
+  const codeSheet = url => QS.sheet('Enter the code', `<form data-form="resetPin">
+      <p class="muted">WhatsApp should have opened with the message ready. <b>Tap Send in WhatsApp</b>, then type the code here. It works for ${RESET_MIN} minutes. <a href="${url}" target="_blank" rel="noopener" style="color:var(--gold)">Open WhatsApp again</a></p>
+      <label>6-digit code from WhatsApp</label>
       <input name="code" class="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
       <label>New password (8+ characters, with a letter and a number)</label><input name="pin" type="password" autocomplete="new-password" minlength="8" required>
       <label>Repeat new password</label><input name="pin2" type="password" autocomplete="new-password" minlength="8" required>
       ${QS.genBtnHtml()}
       <button class="btn" type="submit" style="margin-top:12px">Set new password and sign in</button>
       <button type="button" class="link" data-act="sendCode" style="display:block;margin:8px auto">Send a new code</button></form>`);
+  QS.acts.sendCode = () => {
+    const u = QS.byId(QS.state.users, picked); if (!u) return;
+    const n = waNum(resetTarget(u)); if (n.length < 10) return;
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+    const text = `${(QS.state.settings && QS.state.settings.shopName) || QS.APP_NAME}: your password reset code for ${u.name} is ${code}. It works for ${RESET_MIN} minutes. Never share it with anyone.`;
+    const url = `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+    // open WhatsApp straight away, inside the tap (browsers block it after any waiting); never navigate away from the app
+    window.open(url, '_blank', 'noopener');
+    codeSheet(url);
+    sha('reset' + code).then(h => { reset = { uid: u.id, hash: h, exp: Date.now() + RESET_MIN * 60 * 1000, tries: 0 }; });
   };
   QS.forms.resetPin = async (f, d) => {
     const u = reset && QS.byId(QS.state.users, reset.uid);
