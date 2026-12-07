@@ -28,6 +28,7 @@
           <form data-form="setup">
             <label>Shop name</label><input name="shop" required autocomplete="off" value="${QS.esc(QS.APP_NAME)}">
             <label>Manager name</label><input name="name" required autocomplete="off">
+            <label>Manager WhatsApp number (PIN reset codes are sent here)</label><input name="phone" type="tel" inputmode="tel" placeholder="e.g. 082 123 4567">
             <label>Manager PIN (4 to 8 digits)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
             <label>Repeat PIN</label><input name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
             <p class="muted">Add your staff and products afterwards in Office. Staff get their own PIN.</p>
@@ -57,7 +58,7 @@
         <div class="keypad">${keys}</div>
         ${left > 0 ? `<div class="banner red">Too many tries. Wait ${left} seconds.</div>` : ''}
         <button class="btn" type="submit" ${left > 0 ? 'disabled' : ''}>Sign in</button>
-        <p class="muted" style="text-align:center">Forgot your PIN? Ask the manager to reset it in Office.</p></form>
+        <button type="button" class="link" data-act="forgot" style="display:block;margin:4px auto">Forgot your PIN?</button></form>
       ${QS.installHtml ? QS.installHtml() : ''}</div>`;
   };
 
@@ -72,6 +73,51 @@
     const i = document.querySelector('form[data-form=login] input[name=pin]'); if (!i) return;
     const k = el.dataset.k;
     pinSet(k === 'C' ? '' : k === '⌫' ? i.value.slice(0, -1) : i.value + k);
+  };
+  // ---- PIN reset by WhatsApp code (no server: the code goes out through the WhatsApp on this device) ----
+  let reset = null; // { uid, hash, exp, tries }
+  const waNum = v => { let d = String(v || '').replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '27' + d.slice(1); return d; };
+  const maskNum = n => n.length > 6 ? n.slice(0, 4) + ' ••• ' + n.slice(-3) : n;
+  function resetTarget(u) {
+    if (u.phone) return u.phone;
+    const m = QS.state.users.find(x => x.role === 'manager' && x.active !== false && x.phone);
+    return m ? m.phone : '';
+  }
+  QS.acts.forgot = () => {
+    const u = QS.byId(QS.state.users, picked); if (!u) return;
+    const ph = waNum(resetTarget(u));
+    if (ph.length < 10) return QS.sheet('Reset your PIN', `<p>No WhatsApp number is saved for ${QS.esc(u.name)} or for a manager yet.</p><p class="muted">Ask a manager to add it in Office, then Staff, then Edit. They can also set a new PIN for you there.</p>`);
+    const who = u.phone ? 'your WhatsApp' : 'the manager\'s WhatsApp (' + QS.esc(QS.state.users.find(x => x.role === 'manager' && x.phone).name) + ')';
+    QS.sheet('Reset your PIN', `<p>We will send a 6-digit code to ${who}: <b>${maskNum(ph)}</b>.</p>
+      <button class="btn ok" data-act="sendCode">Send code on WhatsApp</button>
+      <p class="muted">WhatsApp opens with the message typed in. Tap Send inside WhatsApp, then type the code here. The code works for 10 minutes.</p>`);
+  };
+  QS.acts.sendCode = async () => {
+    const u = QS.byId(QS.state.users, picked); if (!u) return;
+    const n = waNum(resetTarget(u)); if (n.length < 10) return;
+    const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+    reset = { uid: u.id, hash: await sha('reset' + code), exp: Date.now() + 10 * 60 * 1000, tries: 0 };
+    const text = `${(QS.state.settings && QS.state.settings.shopName) || QS.APP_NAME}: your PIN reset code for ${u.name} is ${code}. It works for 10 minutes. Never share it with anyone.`;
+    const url = `https://wa.me/${n}?text=${encodeURIComponent(text)}`;
+    const w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
+    QS.sheet('Enter the code', `<form data-form="resetPin"><label>6-digit code from WhatsApp</label>
+      <input name="code" class="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+      <label>New PIN (4 to 8 digits)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
+      <label>Repeat new PIN</label><input name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
+      <button class="btn" type="submit" style="margin-top:12px">Set new PIN and sign in</button>
+      <button type="button" class="link" data-act="sendCode" style="display:block;margin:8px auto">Send a new code</button></form>`);
+  };
+  QS.forms.resetPin = async (f, d) => {
+    const u = reset && QS.byId(QS.state.users, reset.uid);
+    if (!u || Date.now() > reset.exp) { reset = null; return QS.toast('That code has expired. Ask for a new one.'); }
+    if (d.pin !== d.pin2) return QS.toast('The two PINs do not match');
+    if ((await sha('reset' + d.code.trim())) !== reset.hash) {
+      if (++reset.tries >= 3) { reset = null; QS.closeSheet(); return QS.toast('Too many wrong codes. Ask for a new one.'); }
+      return QS.toast('Wrong code');
+    }
+    await QS.setPin(u, d.pin); reset = null; QS.saveNow(); QS.closeSheet();
+    QS.session.set({ id: u.id }); QS.user = u; picked = null; failed = 0; lockedUntil = 0;
+    QS.afterLogin(); QS.toast('PIN changed');
   };
   QS.acts.notMe = () => { picked = null; QS.render(); };
   document.addEventListener('keydown', e => {
@@ -90,7 +136,7 @@
     const S = QS.state;
     QS.seedDefaults(S);
     S.settings.shopName = d.shop.trim();
-    S.users.push(await QS.makeUser(d.name.trim(), 'manager', 'day', d.pin));
+    S.users.push(Object.assign(await QS.makeUser(d.name.trim(), 'manager', 'day', d.pin), { phone: (d.phone || '').trim() }));
     QS.saveNow();
     QS.session.set({ id: S.users[0].id });
     QS.user = S.users[0];
