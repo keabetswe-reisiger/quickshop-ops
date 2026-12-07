@@ -11,6 +11,27 @@
     }
     return 'h' + QS.hash(text); // fallback for non-secure contexts
   }
+  // ---- phone numbers: format as 082 123 4567, validate SA mobile, no duplicates ----
+  QS.fmtPhone = v => {
+    let d = String(v || '').replace(/\D/g, '');
+    if (d.startsWith('27') && d.length > 10) d = '0' + d.slice(2);
+    d = d.slice(0, 10);
+    return d.length <= 3 ? d : d.length <= 6 ? d.slice(0, 3) + ' ' + d.slice(3) : d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6);
+  };
+  // returns { ok, digits, msg }; blank is fine unless required
+  QS.checkPhone = (raw, opts) => {
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (!digits) return opts && opts.required ? { ok: false, msg: 'Type a WhatsApp number' } : { ok: true, digits: '' };
+    if (digits.length !== 10) return { ok: false, msg: 'The number must be exactly 10 digits' };
+    if (!/^0[6-8]/.test(digits)) return { ok: false, msg: 'Please enter a valid South African mobile number' };
+    const dup = QS.state.users.find(u => u.phone && u.phone.replace(/\D/g, '') === digits && u.id !== (opts && opts.exceptId));
+    if (dup) return { ok: false, msg: 'This number is already registered to ' + dup.name };
+    return { ok: true, digits };
+  };
+  document.addEventListener('input', e => {
+    const t = e.target; if (t && t.matches && t.matches('input[data-phone]')) t.value = QS.fmtPhone(t.value);
+  });
+
   QS.makeUser = async (name, role, shift, pin) => {
     const salt = QS.uid();
     return { id: QS.uid(), name, role, shift: shift || 'day', salt, pin: await sha(salt + pin), active: true };
@@ -28,7 +49,7 @@
           <form data-form="setup">
             <label>Shop name</label><input name="shop" required autocomplete="off" value="${QS.esc(QS.APP_NAME)}">
             <label>Manager name</label><input name="name" required autocomplete="off">
-            <label>Manager WhatsApp number (PIN reset codes are sent here)</label><input name="phone" type="tel" inputmode="tel" placeholder="e.g. 082 123 4567">
+            <label>Manager WhatsApp number (PIN reset codes are sent here)</label><input name="phone" type="tel" inputmode="tel" data-phone maxlength="12" placeholder="e.g. 082 123 4567" required>
             <label>Manager PIN (4 to 8 digits)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
             <label>Repeat PIN</label><input name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
             <p class="muted">Add your staff and products afterwards in Office. Staff get their own PIN.</p>
@@ -141,10 +162,11 @@
 
   QS.forms.setup = async (f, d) => {
     if (d.pin !== d.pin2) return QS.toast('The two PINs do not match');
+    const pc = QS.checkPhone(d.phone, { required: true }); if (!pc.ok) return QS.toast(pc.msg);
     const S = QS.state;
     QS.seedDefaults(S);
     S.settings.shopName = d.shop.trim();
-    S.users.push(Object.assign(await QS.makeUser(d.name.trim(), 'manager', 'day', d.pin), { phone: (d.phone || '').trim() }));
+    S.users.push(Object.assign(await QS.makeUser(d.name.trim(), 'manager', 'day', d.pin), { phone: pc.digits }));
     QS.saveNow();
     QS.session.set({ id: S.users[0].id });
     QS.user = S.users[0];
