@@ -268,3 +268,17 @@ input,select,textarea{color:var(--ink)}
 .phoneqr h2{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin:0 0 6px}
 .phoneqr p{margin:4px 0;font-size:.85rem}
 @media(max-width:700px){.phoneqr{display:none}}
+
+/* sign-in page */
+.signin .who button{display:flex;align-items:center;gap:10px}
+.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(201,166,110,.15);color:var(--gold);font-weight:700;flex:none}
+.who1{display:flex;align-items:center;gap:12px;margin:18px 0 6px}
+.who1 .link{margin-left:auto;background:none;border:0;color:var(--gold);padding:8px;font:inherit;cursor:pointer}
+.dots{display:flex;justify-content:center;gap:14px;margin:14px 0 18px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold);display:block}
+.dots i.on{background:var(--gold)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto 18px}
+.key{min-height:60px;font:600 1.4rem var(--mono,monospace);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.key:active{background:rgba(201,166,110,.18)}
+.key:disabled{opacity:.4}
+.signin .btn{width:100%}

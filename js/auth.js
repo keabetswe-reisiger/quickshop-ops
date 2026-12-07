@@ -38,16 +38,49 @@
     }
     const users = S.users.filter(u => u.active !== false);
     const left = Math.ceil((lockedUntil - Date.now()) / 1000);
-    return `<div class="login"><span class="eyebrow">/ Stock · Food safety · Staff</span><h1>${QS.esc(QS.APP_NAME)}</h1>
-      <p class="muted">Who is working? Tap your name.</p>
-      <div class="who">${users.map(u => `<button data-act="pickUser" data-id="${u.id}" class="${picked === u.id ? 'on' : ''}"><b>${QS.esc(u.name)}</b><br><span class="muted">${QS.roleLabel(u.role)}</span></button>`).join('')}</div>
-      ${QS.installHtml ? QS.installHtml() : ''}
-      ${picked ? `<form data-form="login"><label>PIN for ${QS.esc(QS.userName(picked))}</label>
-        <input name="pin" class="pin" type="password" inputmode="numeric" autocomplete="off" required autofocus>
+    const shop = QS.esc((S.settings && S.settings.shopName) || QS.APP_NAME);
+    const head = `<span class="eyebrow">/ Sign in</span><h1>${shop}</h1>`;
+    if (!picked || !QS.byId(S.users, picked)) {
+      return `<div class="login signin">${head}
+        <p class="muted">Who is working? Tap your name.</p>
+        <div class="who">${users.map(u => `<button data-act="pickUser" data-id="${u.id}"><span class="av">${QS.esc(u.name.trim().charAt(0).toUpperCase())}</span><span><b>${QS.esc(u.name)}</b><br><span class="muted">${QS.roleLabel(u.role)}</span></span></button>`).join('')}</div>
+        ${QS.installHtml ? QS.installHtml() : ''}${QS.phoneQrHtml()}</div>`;
+    }
+    const u = QS.byId(S.users, picked);
+    const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k => `<button type="button" class="key" data-act="key" data-k="${k}" ${left > 0 ? 'disabled' : ''} aria-label="${k === 'C' ? 'Clear' : k === '⌫' ? 'Delete' : k}">${k}</button>`).join('');
+    return `<div class="login signin">${head}
+      <div class="who1"><span class="av">${QS.esc(u.name.trim().charAt(0).toUpperCase())}</span><span><b>${QS.esc(u.name)}</b><br><span class="muted">${QS.roleLabel(u.role)}</span></span>
+        <button type="button" class="link" data-act="notMe">Not you?</button></div>
+      <form data-form="login"><label>Enter your PIN</label>
+        <input name="pin" type="hidden" value="">
+        <div class="dots" id="pindots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
+        <div class="keypad">${keys}</div>
         ${left > 0 ? `<div class="banner red">Too many tries. Wait ${left} seconds.</div>` : ''}
-        <button class="btn" type="submit" ${left > 0 ? 'disabled' : ''}>Log in</button></form>` : ''}
-      ${QS.phoneQrHtml()}</div>`;
+        <button class="btn" type="submit" ${left > 0 ? 'disabled' : ''}>Sign in</button>
+        <p class="muted" style="text-align:center">Forgot your PIN? Ask the manager to reset it in Office.</p></form>
+      ${QS.installHtml ? QS.installHtml() : ''}</div>`;
   };
+
+  function pinSet(v) {
+    const i = document.querySelector('form[data-form=login] input[name=pin]'); if (!i) return;
+    i.value = v.slice(0, 8);
+    const d = document.getElementById('pindots'); if (!d) return;
+    const n = Math.max(4, i.value.length);
+    d.innerHTML = Array.from({ length: n }, (_, k) => `<i class="${k < i.value.length ? 'on' : ''}"></i>`).join('');
+  }
+  QS.acts.key = el => {
+    const i = document.querySelector('form[data-form=login] input[name=pin]'); if (!i) return;
+    const k = el.dataset.k;
+    pinSet(k === 'C' ? '' : k === '⌫' ? i.value.slice(0, -1) : i.value + k);
+  };
+  QS.acts.notMe = () => { picked = null; QS.render(); };
+  document.addEventListener('keydown', e => {
+    const i = document.querySelector('form[data-form=login] input[name=pin]'); if (!i || e.ctrlKey || e.metaKey) return;
+    if (/^[0-9]$/.test(e.key)) pinSet(i.value + e.key);
+    else if (e.key === 'Backspace') pinSet(i.value.slice(0, -1));
+    else if (e.key === 'Escape') QS.acts.notMe();
+    else if (e.key === 'Enter') { e.preventDefault(); i.form.requestSubmit(); }
+  });
 
   QS.acts.pickUser = el => { picked = el.dataset.id; QS.render(); setTimeout(() => { const i = document.querySelector('input[name=pin]'); if (i) i.focus(); }, 30); };
   QS.acts.demo = async () => { await QS.seedDemo(); picked = null; QS.render(); QS.toast('Demo shop loaded'); };
