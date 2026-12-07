@@ -46,6 +46,17 @@
     return { ok: true, name: tidy };
   };
 
+  // ---- PIN rule: 4-8 digits, not all the same digit, not a straight run (1234, 4321) ----
+  QS.checkPin = pin => {
+    pin = String(pin || '');
+    if (!/^[0-9]{4,8}$/.test(pin)) return 'The PIN must be 4 to 8 digits';
+    if (/^(\d)\1+$/.test(pin)) return 'That PIN is too easy to guess (all the same digit). Pick another.';
+    const dg = pin.split('').map(Number);
+    const step = dg[1] - dg[0];
+    if ((step === 1 || step === -1) && dg.every((x, i) => i === 0 || x - dg[i - 1] === step)) return 'That PIN is too easy to guess (a straight run like 1234). Pick another.';
+    return null;
+  };
+
   QS.makeUser = async (name, role, shift, pin) => {
     const salt = QS.uid();
     return { id: QS.uid(), name, role, shift: shift || 'day', salt, pin: await sha(salt + pin), active: true };
@@ -64,7 +75,7 @@
             <label>Shop name</label><input name="shop" required autocomplete="off" value="${QS.esc(QS.APP_NAME)}">
             <label>Manager name</label><input name="name" required autocomplete="off">
             <label>Manager WhatsApp number (PIN reset codes are sent here)</label><input name="phone" type="tel" inputmode="tel" data-phone placeholder="e.g. 082 123 4567" required>
-            <label>Manager PIN (4 to 8 digits)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
+            <label>Manager PIN (4 to 8 digits, not 1234 or 1111)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
             <label>Repeat PIN</label><input name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
             <p class="muted">Add your staff and products afterwards in Office. Staff get their own PIN.</p>
             <button class="btn" type="submit">Create my shop</button>
@@ -146,6 +157,7 @@
     const u = reset && QS.byId(QS.state.users, reset.uid);
     if (!u || Date.now() > reset.exp) { reset = null; return QS.toast('That code has expired. Ask for a new one.'); }
     if (d.pin !== d.pin2) return QS.toast('The two PINs do not match');
+    const pe = QS.checkPin(d.pin); if (pe) return QS.toast(pe);
     if ((await sha('reset' + d.code.trim())) !== reset.hash) {
       if (++reset.tries >= 3) { reset = null; QS.closeSheet(); return QS.toast('Too many wrong codes. Ask for a new one.'); }
       return QS.toast('Wrong code');
@@ -177,6 +189,7 @@
   QS.forms.setup = async (f, d) => {
     if (d.pin !== d.pin2) return QS.toast('The two PINs do not match');
     const nc = QS.checkName(d.name); if (!nc.ok) return QS.toast(nc.msg);
+    const pe = QS.checkPin(d.pin); if (pe) return QS.toast(pe);
     const pc = QS.checkPhone(d.phone, { required: true }); if (!pc.ok) return QS.toast(pc.msg);
     const S = QS.state;
     QS.seedDefaults(S);
