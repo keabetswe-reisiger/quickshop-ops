@@ -37,7 +37,7 @@
       <label>Name</label><input name="name" required value="${QS.esc(u.name || '')}">
       <div class="row"><div class="grow"><label>Role</label><select name="role">${['manager', 'merch', 'cashier', 'baker'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${QS.roleLabel(r)}</option>`).join('')}</select></div>
       <div class="grow"><label>Shift</label><select name="shift">${['day', 'evening', 'night'].map(r => `<option ${u.shift === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div></div>
-      <label>WhatsApp number (for PIN reset codes)</label><input name="phone" type="tel" inputmode="tel" data-phone maxlength="12" placeholder="e.g. 082 123 4567" value="${QS.esc(QS.fmtPhone(u.phone || ''))}">
+      <label>WhatsApp number (for PIN reset codes)</label><input name="phone" type="tel" inputmode="tel" data-phone placeholder="e.g. 082 123 4567" value="${QS.esc(QS.fmtPhone(u.phone || ''))}">
       <label>${u.id ? 'New PIN (leave blank to keep)' : 'PIN (4 to 8 digits)'}</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" ${u.id ? '' : 'required'}>
       <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:400"><input type="checkbox" name="active" ${u.active !== false ? 'checked' : ''} style="width:24px;min-height:24px"> Works here</label>
       <button class="btn" type="submit" style="margin-top:12px">Save</button></form>`);

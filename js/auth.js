@@ -49,7 +49,7 @@
           <form data-form="setup">
             <label>Shop name</label><input name="shop" required autocomplete="off" value="${QS.esc(QS.APP_NAME)}">
             <label>Manager name</label><input name="name" required autocomplete="off">
-            <label>Manager WhatsApp number (PIN reset codes are sent here)</label><input name="phone" type="tel" inputmode="tel" data-phone maxlength="12" placeholder="e.g. 082 123 4567" required>
+            <label>Manager WhatsApp number (PIN reset codes are sent here)</label><input name="phone" type="tel" inputmode="tel" data-phone placeholder="e.g. 082 123 4567" required>
             <label>Manager PIN (4 to 8 digits)</label><input name="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
             <label>Repeat PIN</label><input name="pin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required>
             <p class="muted">Add your staff and products afterwards in Office. Staff get their own PIN.</p>
