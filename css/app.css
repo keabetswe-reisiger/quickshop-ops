@@ -282,3 +282,5 @@ input,select,textarea{color:var(--ink)}
 .key:active{background:rgba(201,166,110,.18)}
 .key:disabled{opacity:.4}
 .signin .btn{width:100%}
+.signin .link.back{background:none;border:0;color:var(--gold);padding:10px 0;font:inherit;cursor:pointer;display:block;margin-top:14px}
+.who1{margin-top:2px}

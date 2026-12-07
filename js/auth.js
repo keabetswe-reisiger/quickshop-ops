@@ -50,8 +50,9 @@
     const u = QS.byId(S.users, picked);
     const keys = ['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k => `<button type="button" class="key" data-act="key" data-k="${k}" ${left > 0 ? 'disabled' : ''} aria-label="${k === 'C' ? 'Clear' : k === '⌫' ? 'Delete' : k}">${k}</button>`).join('');
     return `<div class="login signin">${head}
+      <button type="button" class="link back" data-act="notMe">← Back to names</button>
       <div class="who1"><span class="av">${QS.esc(u.name.trim().charAt(0).toUpperCase())}</span><span><b>${QS.esc(u.name)}</b><br><span class="muted">${QS.roleLabel(u.role)}</span></span>
-        <button type="button" class="link" data-act="notMe">Not you?</button></div>
+        </div>
       <form data-form="login"><label>Enter your PIN</label>
         <input name="pin" type="hidden" value="">
         <div class="dots" id="pindots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
