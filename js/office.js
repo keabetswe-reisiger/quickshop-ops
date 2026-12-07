@@ -45,10 +45,11 @@
   QS.forms.staff = async (f, d) => {
     let u = d.id ? QS.byId(S().users, d.id) : null;
     const active = d.active === 'on';
+    const nc = QS.checkName(d.name, { exceptId: d.id }); if (!nc.ok) return QS.toast(nc.msg);
     const pc = QS.checkPhone(d.phone, { exceptId: d.id }); if (!pc.ok) return QS.toast(pc.msg);
     if (u && u.role === 'manager' && (d.role !== 'manager' || !active) && S().users.filter(x => x.role === 'manager' && x.active !== false).length < 2) return QS.toast('There must be at least one manager');
-    if (!u) { u = await QS.makeUser(d.name.trim(), d.role, d.shift, d.pin); S().users.push(u); }
-    Object.assign(u, { name: d.name.trim(), role: d.role, shift: d.shift, active, phone: pc.digits });
+    if (!u) { u = await QS.makeUser(nc.name, d.role, d.shift, d.pin); S().users.push(u); }
+    Object.assign(u, { name: nc.name, role: d.role, shift: d.shift, active, phone: pc.digits });
     if (d.pin) await QS.setPin(u, d.pin);
     QS.save(); QS.closeSheet(); QS.render();
   };

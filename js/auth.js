@@ -32,6 +32,20 @@
     const t = e.target; if (t && t.matches && t.matches('input[data-phone]')) t.value = QS.fmtPhone(t.value);
   });
 
+  // ---- names: clean, 2-50 chars, letters/spaces/hyphens/apostrophes, tidy capitals, no duplicates ----
+  QS.checkName = (raw, opts) => {
+    const name = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (!name) return { ok: false, msg: 'Name is required' };
+    if (name.length < 2) return { ok: false, msg: 'Name must be at least 2 characters' };
+    if (name.length > 50) return { ok: false, msg: 'Name must be at most 50 characters' };
+    if (!/^[\p{L}\s\-'’]+$/u.test(name)) return { ok: false, msg: 'Name can only contain letters, spaces, hyphens, and apostrophes' };
+    // capitalise the first letter of each part; leave the rest (so McDonald stays McDonald)
+    const tidy = name.replace(/(^|[\s\-'’])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+    const dup = QS.state.users.find(u => u.name.toLowerCase() === tidy.toLowerCase() && u.id !== (opts && opts.exceptId));
+    if (dup) return { ok: false, msg: 'Someone with this name already exists' };
+    return { ok: true, name: tidy };
+  };
+
   QS.makeUser = async (name, role, shift, pin) => {
     const salt = QS.uid();
     return { id: QS.uid(), name, role, shift: shift || 'day', salt, pin: await sha(salt + pin), active: true };
@@ -162,11 +176,12 @@
 
   QS.forms.setup = async (f, d) => {
     if (d.pin !== d.pin2) return QS.toast('The two PINs do not match');
+    const nc = QS.checkName(d.name); if (!nc.ok) return QS.toast(nc.msg);
     const pc = QS.checkPhone(d.phone, { required: true }); if (!pc.ok) return QS.toast(pc.msg);
     const S = QS.state;
     QS.seedDefaults(S);
     S.settings.shopName = d.shop.trim();
-    S.users.push(Object.assign(await QS.makeUser(d.name.trim(), 'manager', 'day', d.pin), { phone: pc.digits }));
+    S.users.push(Object.assign(await QS.makeUser(nc.name, 'manager', 'day', d.pin), { phone: pc.digits }));
     QS.saveNow();
     QS.session.set({ id: S.users[0].id });
     QS.user = S.users[0];
